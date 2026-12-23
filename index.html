@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,25 +12,14 @@
 
 <style>
 :root{
- --bg:#080e1c;
- --panel:#101b30;
- --panel2:#14243d;
- --blue:#1688ff;
- --cyan:#00d5ff;
- --text:#f3f7ff;
- --muted:#91a4c2;
- --line:#223653;
- --green:#20d69a;
- --red:#ff5572;
- --yellow:#ffc857;
+ --bg:#080e1c;--panel:#101b30;--panel2:#14243d;
+ --blue:#1688ff;--cyan:#00d5ff;--text:#f3f7ff;
+ --muted:#91a4c2;--line:#223653;
+ --green:#20d69a;--red:#ff5572;--yellow:#ffc857;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
@@ -60,8 +50,7 @@ main{padding:15px}
 .hero{
  background:linear-gradient(125deg,#102d52,#0b1a32 65%,#09243c);
  border:1px solid #17436a;border-radius:23px;
- padding:22px 18px;margin-bottom:15px;overflow:hidden;
- position:relative
+ padding:22px 18px;margin-bottom:15px;overflow:hidden;position:relative
 }
 .hero:after{
  content:"";position:absolute;width:180px;height:180px;
@@ -76,84 +65,44 @@ main{padding:15px}
  position:relative;z-index:1
 }
 .notice{
- padding:12px 14px;border-radius:13px;
- background:#102a45;border:1px solid #15558a;
- color:#b9dcff;font-size:11px;line-height:1.6;
- margin-bottom:15px;overflow:hidden
+ padding:12px 14px;border-radius:13px;background:#102a45;
+ border:1px solid #15558a;color:#b9dcff;font-size:11px;
+ line-height:1.6;margin-bottom:15px;overflow:hidden
 }
 .notice strong{color:var(--cyan)}
-.section-head{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin:20px 0 12px
-}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}
 .section-head h2{font-size:16px;margin:0}
 .section-head small{color:var(--muted);font-size:10px}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:19px;padding:15px;margin-bottom:13px
-}
-.quick-grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px
-}
-.quick{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:13px 5px;text-align:center;
- color:white;min-width:0
-}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;margin-bottom:13px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 5px;text-align:center;color:white;min-width:0}
 .quick .emoji{font-size:22px;margin-bottom:7px}
 .quick span{display:block;font-size:10px;font-weight:700}
-.category-row{
- display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;
- scrollbar-width:none
-}
+.category-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .category-row::-webkit-scrollbar{display:none}
-.category{
- flex:0 0 auto;border:1px solid var(--line);
- background:var(--panel);color:#a9bad3;
- padding:9px 14px;border-radius:30px;font-size:10px;font-weight:800
-}
+.category{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:#a9bad3;padding:9px 14px;border-radius:30px;font-size:10px;font-weight:800}
 .category.active{background:#123c68;border-color:#1688ff;color:white}
-.product-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px
-}
-.product{
- min-width:0;background:var(--panel);
- border:1px solid var(--line);border-radius:17px;overflow:hidden
-}
-.product img{
- width:100%;height:125px;object-fit:cover;
- background:#0b1628;display:block
-}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.product img{width:100%;height:125px;object-fit:cover;background:#0b1628;display:block}
 .product-info{padding:11px}
-.product-name{
- font-size:12px;font-weight:800;line-height:1.5;
- overflow-wrap:anywhere;min-height:36px
-}
+.product-name{font-size:12px;font-weight:800;line-height:1.5;overflow-wrap:anywhere;min-height:36px}
 .product-category{font-size:9px;color:var(--cyan);margin:5px 0}
 .product-price{font-size:13px;font-weight:900;margin:8px 0}
-.btn{
- border:0;border-radius:12px;padding:11px 13px;
- color:white;font-size:11px;font-weight:800;
- background:linear-gradient(100deg,var(--blue),#0757c9)
-}
+.btn{border:0;border-radius:12px;padding:11px 13px;color:white;font-size:11px;font-weight:800;background:linear-gradient(100deg,var(--blue),#0757c9)}
 .btn.secondary{background:#1b2b45;border:1px solid var(--line)}
 .btn.green{background:#087d60}
 .btn.red{background:#a92e49}
 .btn.full{width:100%;margin-top:12px}
 .btn.small{padding:8px 10px;font-size:10px}
 .field{margin:12px 0}
-.field label{
- display:block;color:#b9cbe4;font-size:10px;
- font-weight:800;margin-bottom:7px
+.field label{display:block;color:#b9cbe4;font-size:10px;font-weight:800;margin-bottom:7px}
+.field input,.field textarea,.field select,.search-input{
+ width:100%;min-width:0;background:#091426;color:white;
+ border:1px solid var(--line);border-radius:12px;
+ padding:12px;outline:none;font-size:12px
 }
-.field input,.field textarea,.field select,
-.search-input{
- width:100%;min-width:0;background:#091426;
- color:white;border:1px solid var(--line);
- border-radius:12px;padding:12px;outline:none;font-size:12px
-}
-.field input:focus,.field textarea:focus,.field select:focus,
-.search-input:focus{border-color:var(--blue)}
+.field input:focus,.field textarea:focus,.field select:focus,.search-input:focus{border-color:var(--blue)}
 .field textarea{min-height:85px;resize:vertical}
 .field select option{background:#101b30}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -163,62 +112,35 @@ main{padding:15px}
 .item:last-child{border:0}
 .item-title{font-size:12px;font-weight:800;margin-bottom:6px;overflow-wrap:anywhere}
 .item-meta{font-size:10px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
-.pill{
- display:inline-block;border-radius:30px;padding:5px 9px;
- font-size:9px;font-weight:900;background:#263650;color:#c9d8ed
-}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:9px;font-weight:900;background:#263650;color:#c9d8ed}
 .pill.pending{background:#463515;color:#ffd477}
 .pill.approved{background:#103d35;color:#62e8bb}
 .pill.rejected{background:#4a2030;color:#ff9aab}
 .pill.active{background:#103d35;color:#62e8bb}
+.pill.delivered{background:#103d35;color:#62e8bb}
+.pill.paid{background:#103d35;color:#62e8bb}
+.pill.pending_delivery{background:#463515;color:#ffd477}
 .profile-box{text-align:center;padding:22px}
-.avatar{
- width:65px;height:65px;border-radius:50%;
- background:#123c68;border:2px solid var(--blue);
- display:grid;place-items:center;margin:0 auto 12px;
- font-size:25px;font-weight:900;color:var(--cyan)
-}
+.avatar{width:65px;height:65px;border-radius:50%;background:#123c68;border:2px solid var(--blue);display:grid;place-items:center;margin:0 auto 12px;font-size:25px;font-weight:900;color:var(--cyan)}
 .bottom-nav{
  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:100%;max-width:850px;z-index:40;
- display:flex;justify-content:space-around;gap:2px;
- background:#0b1424f5;border-top:1px solid var(--line);
- padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+ width:100%;max-width:850px;z-index:40;display:flex;
+ justify-content:space-around;gap:2px;background:#0b1424f5;
+ border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));
  backdrop-filter:blur(15px)
 }
-.bottom-nav button{
- flex:1;min-width:0;border:0;background:transparent;
- color:#8297b5;padding:7px 2px;border-radius:11px;
- font-size:9px;font-weight:800
-}
+.bottom-nav button{flex:1;min-width:0;border:0;background:transparent;color:#8297b5;padding:7px 2px;border-radius:11px;font-size:9px;font-weight:800}
 .bottom-nav button .nav-icon{display:block;font-size:17px;margin-bottom:4px}
 .bottom-nav button.active{background:#17365b;color:white}
-.modal{
- position:fixed;inset:0;z-index:70;background:#000b;
- display:none;align-items:flex-end;justify-content:center;padding:12px
-}
+.modal{position:fixed;inset:0;z-index:70;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:12px}
 .modal.show{display:flex}
-.modal-box{
- width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
- background:var(--panel);border:1px solid var(--line);
- border-radius:22px;padding:17px
-}
+.modal-box{width:100%;max-width:520px;max-height:88vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:17px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .modal-head h2{font-size:16px;margin:0}
 .close-btn{border:0;background:#263650;color:white;border-radius:10px;padding:8px 11px}
-#toast{
- display:none;position:fixed;bottom:88px;left:50%;
- transform:translateX(-50%);z-index:100;
- background:#1a2c45;border:1px solid #315477;
- padding:12px 17px;border-radius:13px;
- font-size:11px;max-width:90%;text-align:center
-}
+#toast{display:none;position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:100;background:#1a2c45;border:1px solid #315477;padding:12px 17px;border-radius:13px;font-size:11px;max-width:90%;text-align:center}
 .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:18px}
-.auth-card{
- width:100%;max-width:420px;background:var(--panel);
- border:1px solid var(--line);border-radius:23px;padding:22px;
- box-shadow:0 20px 60px #0007
-}
+.auth-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:22px;box-shadow:0 20px 60px #0007}
 .auth-logo{text-align:center;font-size:24px;font-weight:900;margin:8px 0}
 .auth-logo span{color:var(--cyan)}
 .auth-sub{text-align:center;font-size:10px;color:var(--muted);margin-bottom:20px}
@@ -226,28 +148,22 @@ main{padding:15px}
 .auth-switch button{flex:1}
 .link-btn{border:0;background:transparent;color:var(--cyan);font-size:10px;font-weight:800;padding:8px}
 @media(min-width:600px){
- main{padding:20px}
- .product img{height:160px}
- .product-grid{gap:14px}
- .hero{padding:27px}
- .hero h1{font-size:29px}
+ main{padding:20px}.product img{height:160px}.product-grid{gap:14px}
+ .hero{padding:27px}.hero h1{font-size:29px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- AUTH SCREEN -->
 <section id="authScreen" class="auth-wrap">
  <div class="auth-card">
   <div class="auth-logo">DEVELOPER <span>ZXER</span></div>
   <div class="auth-sub">PREMIUM DIGITAL STORE</div>
-
   <div class="auth-switch">
    <button class="btn" id="loginTab">LOGIN</button>
    <button class="btn secondary" id="signupTab">CREATE ACCOUNT</button>
   </div>
-
   <div class="field">
    <label>EMAIL ADDRESS</label>
    <input id="authEmail" type="email" placeholder="Enter your email" autocomplete="email">
@@ -260,14 +176,12 @@ main{padding:15px}
    <label>FULL NAME</label>
    <input id="authName" type="text" placeholder="Enter your name">
   </div>
-
   <button class="btn full" id="authSubmit">LOGIN TO ACCOUNT</button>
   <button class="link-btn" id="forgotBtn">Forgot Password?</button>
   <p class="muted" id="authMessage" role="status"></p>
  </div>
 </section>
 
-<!-- MAIN APP -->
 <div id="app" class="hidden">
  <header class="topbar">
   <div class="logo">DEVELOPER <span>ZXER</span></div>
@@ -278,54 +192,27 @@ main{padding:15px}
  </header>
 
  <main>
-
-  <!-- HOME -->
   <section class="page active" id="page-home">
    <div class="hero">
     <h1 id="heroTitle">Welcome to Developer ZXER</h1>
     <p id="heroSubtitle">Your premium digital store. Explore products and services.</p>
     <img id="heroBanner" class="hero-banner-image hidden" alt="Store Banner">
    </div>
-
    <div class="notice"><strong>NOTICE:</strong> <span id="noticeText">Welcome to our store.</span></div>
-
    <div class="quick-grid">
-    <button class="quick" onclick="showPage('addfund')">
-     <div class="emoji">💳</div><span>Add Fund</span>
-    </button>
-    <button class="quick" onclick="showPage('orders')">
-     <div class="emoji">📦</div><span>My Orders</span>
-    </button>
-    <button class="quick" onclick="showPage('keys')">
-     <div class="emoji">🔑</div><span>My Keys</span>
-    </button>
-    <button class="quick" onclick="showPage('history')">
-     <div class="emoji">📜</div><span>History</span>
-    </button>
+    <button class="quick" onclick="showPage('addfund')"><div class="emoji">💳</div><span>Add Fund</span></button>
+    <button class="quick" onclick="showPage('orders')"><div class="emoji">📦</div><span>My Orders</span></button>
+    <button class="quick" onclick="showPage('keys')"><div class="emoji">🔑</div><span>My Keys</span></button>
+    <button class="quick" onclick="showPage('history')"><div class="emoji">📜</div><span>History</span></button>
    </div>
-
-   <div class="section-head">
-    <h2>Our Products</h2>
-    <small id="productCount">0 PRODUCTS</small>
-   </div>
-
+   <div class="section-head"><h2>Our Products</h2><small id="productCount">0 PRODUCTS</small></div>
    <input id="productSearch" class="search-input" placeholder="🔍 Search products..." oninput="renderProducts()">
-
-   <div class="category-row" id="categoryList">
-    <button class="category active" data-category="all">All</button>
-   </div>
-
-   <div class="product-grid" id="productGrid">
-    <div class="empty">Loading products...</div>
-   </div>
-
+   <div class="category-row" id="categoryList"><button class="category active" data-category="all">All</button></div>
+   <div class="product-grid" id="productGrid"><div class="empty">Loading products...</div></div>
    <div class="section-head"><h2>Connect With Us</h2></div>
-   <div class="card" id="socialLinks">
-    <div class="muted">Social links will appear here.</div>
-   </div>
+   <div class="card" id="socialLinks"><div class="muted">Social links will appear here.</div></div>
   </section>
 
-  <!-- ADD FUND -->
   <section class="page" id="page-addfund">
    <div class="section-head"><h2>💳 Add Fund</h2></div>
    <div class="card">
@@ -342,64 +229,40 @@ main{padding:15px}
     </div>
     <div class="item-meta" id="paymentInstructionsDisplay">Follow the Send Money instructions.</div>
    </div>
-
    <div class="card">
     <h2 style="font-size:15px">Submit Wallet Request</h2>
-    <div class="field">
-     <label>AMOUNT (BDT)</label>
-     <input id="fundAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
-    </div>
-    <div class="field">
-     <label>PAYMENT METHOD</label>
-     <select id="fundMethod">
-      <option value="bKash">bKash</option>
-      <option value="Nagad">Nagad</option>
-     </select>
-    </div>
-    <div class="field">
-     <label>TRANSACTION ID</label>
-     <input id="fundTrx" placeholder="Enter Transaction ID">
-    </div>
+    <div class="field"><label>AMOUNT (BDT)</label><input id="fundAmount" type="number" min="1" step="0.01" placeholder="Enter amount"></div>
+    <div class="field"><label>PAYMENT METHOD</label><select id="fundMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select></div>
+    <div class="field"><label>TRANSACTION ID</label><input id="fundTrx" placeholder="Enter Transaction ID"></div>
     <button class="btn full" id="submitFundBtn" onclick="submitWalletRequest()">Submit Wallet Request</button>
    </div>
   </section>
 
-  <!-- ORDERS -->
   <section class="page" id="page-orders">
    <div class="section-head"><h2>📦 My Orders</h2></div>
    <div class="card" id="ordersList"><div class="empty">Loading orders...</div></div>
   </section>
 
-  <!-- KEYS -->
   <section class="page" id="page-keys">
    <div class="section-head"><h2>🔑 My Keys & Downloads</h2></div>
    <div class="card" id="keysList"><div class="empty">Loading...</div></div>
   </section>
 
-  <!-- HISTORY -->
   <section class="page" id="page-history">
    <div class="section-head"><h2>📜 Wallet History</h2></div>
    <div class="card" id="historyList"><div class="empty">Loading history...</div></div>
   </section>
 
-  <!-- REFERRAL -->
   <section class="page" id="page-referral">
    <div class="section-head"><h2>🎁 Referral Code</h2></div>
    <div class="card">
     <div class="notice">আপনার Referral Code থাকলে সেটি Submit করুন। Claim যাচাইয়ের জন্য Admin-এর কাছে Request যাবে।</div>
-    <div class="field">
-     <label>REFERRAL CODE</label>
-     <input id="referralInput" placeholder="Enter referral code">
-    </div>
+    <div class="field"><label>REFERRAL CODE</label><input id="referralInput" placeholder="Enter referral code"></div>
     <button class="btn full" onclick="submitReferral()">Submit Referral Claim</button>
    </div>
-   <div class="card">
-    <h2 style="font-size:14px">My Referral Claims</h2>
-    <div id="myClaims"><div class="empty">No claims found.</div></div>
-   </div>
+   <div class="card"><h2 style="font-size:14px">My Referral Claims</h2><div id="myClaims"><div class="empty">No claims found.</div></div></div>
   </section>
 
-  <!-- PROFILE -->
   <section class="page" id="page-profile">
    <div class="section-head"><h2>👤 My Profile</h2></div>
    <div class="card profile-box">
@@ -409,20 +272,13 @@ main{padding:15px}
     <div style="margin-top:13px" class="balance-chip">Wallet: ৳ <span id="profileBalance">0.00</span></div>
    </div>
    <div class="card">
-    <div class="field">
-     <label>DISPLAY NAME</label>
-     <input id="editName" placeholder="Your name">
-    </div>
-    <div class="field">
-     <label>AVATAR IMAGE URL (OPTIONAL)</label>
-     <input id="editAvatar" placeholder="https://image-url">
-    </div>
+    <div class="field"><label>DISPLAY NAME</label><input id="editName" placeholder="Your name"></div>
+    <div class="field"><label>AVATAR IMAGE URL (OPTIONAL)</label><input id="editAvatar" placeholder="https://image-url"></div>
     <button class="btn full" onclick="saveProfile()">Save Profile</button>
     <button class="btn secondary full" onclick="showPage('referral')">Referral Code</button>
     <button class="btn red full" onclick="logoutUser()">Logout</button>
    </div>
   </section>
-
  </main>
 
  <nav class="bottom-nav">
@@ -434,13 +290,9 @@ main{padding:15px}
  </nav>
 </div>
 
-<!-- PRODUCT MODAL -->
 <div class="modal" id="productModal">
  <div class="modal-box">
-  <div class="modal-head">
-   <h2 id="modalProductName">Product Details</h2>
-   <button class="close-btn" onclick="closeModal('productModal')">✕</button>
-  </div>
+  <div class="modal-head"><h2 id="modalProductName">Product Details</h2><button class="close-btn" onclick="closeModal('productModal')">✕</button></div>
   <img id="modalProductImage" style="width:100%;max-height:190px;object-fit:cover;border-radius:13px" alt="">
   <p class="muted" id="modalProductDescription"></p>
   <div class="item-meta" id="modalProductCategory"></div>
@@ -454,14 +306,12 @@ main{padding:15px}
   </div>
   <div class="field hidden" id="instantFields">
    <label>PAYMENT METHOD</label>
-   <select id="instantMethod">
-    <option value="bKash">bKash</option>
-    <option value="Nagad">Nagad</option>
-   </select>
+   <select id="instantMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
    <label style="margin-top:10px">TRANSACTION ID</label>
    <input id="orderTrx" placeholder="Enter Transaction ID">
    <div class="muted" id="instantPaymentInfo"></div>
   </div>
+  <div class="muted" id="walletPurchaseInfo"></div>
   <button class="btn full" id="placeOrderBtn" onclick="placeOrder()">Continue</button>
  </div>
 </div>
@@ -473,15 +323,13 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-
 
 import {
  getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,sendPasswordResetEmail,signOut,
- updateProfile
+ signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
- getDatabase,ref,get,set,update,push,onValue
+ getDatabase,ref,get,set,update,push,onValue,runTransaction
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
-/* FIREBASE CONFIG */
 const firebaseConfig={
  apiKey:"AIzaSyCY7gl6V_WANX6B_irbNdap8z7pZfSb5Os",
  authDomain:"devzxer-9d8e9.firebaseapp.com",
@@ -500,12 +348,9 @@ const db=getDatabase(firebaseApp);
 const $=id=>document.getElementById(id);
 const dbRef=p=>ref(db,p);
 const money=v=>"৳"+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const obj=v=>v&&typeof v==="object"?v:{};
 const entries=v=>Object.entries(obj(v));
-const statusClass=s=>["pending","approved","rejected"].includes(String(s).toLowerCase())?String(s).toLowerCase():"pending";
 
 let currentUser=null;
 let currentPage="home";
@@ -537,7 +382,7 @@ function toast(message){
 function showError(e){
  console.error(e);
  const code=String(e?.code||"");
- if(code.includes("permission-denied"))return "Database permission denied. Firebase Rules যাচাই করুন।";
+ if(code.includes("permission-denied"))return "Database permission denied.";
  if(code.includes("network"))return "Internet connection যাচাই করুন।";
  if(code.includes("email-already-in-use"))return "এই Email দিয়ে Account আগে থেকেই আছে।";
  if(code.includes("invalid-email"))return "সঠিক Email Address দিন।";
@@ -553,8 +398,7 @@ async function read(path){
 }
 
 function listen(path,callback){
- const r=dbRef(path);
- const unsub=onValue(r,s=>callback(s.exists()?s.val():null),e=>{
+ const unsub=onValue(dbRef(path),s=>callback(s.exists()?s.val():null),e=>{
   console.error("Realtime listener:",path,e);
   toast("Database connection error: "+e.message);
  });
@@ -568,10 +412,8 @@ function stopListeners(){
 
 window.copyText=async text=>{
  if(!text||text==="Not configured")return toast("Number not available");
- try{
-  await navigator.clipboard.writeText(text);
-  toast("Copied successfully");
- }catch(e){toast("Copy failed. Please copy manually.");}
+ try{await navigator.clipboard.writeText(text);toast("Copied successfully")}
+ catch(e){toast("Copy failed. Please copy manually.")}
 };
 
 /* AUTH MODE */
@@ -590,41 +432,28 @@ $("authSubmit").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim();
  const password=$("authPassword").value;
  const name=$("authName").value.trim();
-
  if(!email||!password)return $("authMessage").textContent="Email and Password required.";
  if(authMode==="signup"&&!name)return $("authMessage").textContent="Enter your name.";
  if(password.length<6)return $("authMessage").textContent="Password must be at least 6 characters.";
-
  $("authSubmit").disabled=true;
  $("authMessage").textContent="Please wait...";
-
  try{
   if(authMode==="signup"){
    const result=await createUserWithEmailAndPassword(auth,email,password);
    await updateProfile(result.user,{displayName:name});
-   await set(dbRef("users/"+result.user.uid),{
-    email,
-    displayName:name,
-    avatar:"",
-    createdAt:Date.now()
-   });
+   await set(dbRef("users/"+result.user.uid),{email,displayName:name,avatar:"",createdAt:Date.now()});
   }else{
    await signInWithEmailAndPassword(auth,email,password);
   }
- }catch(e){
-  $("authMessage").textContent=showError(e);
- }finally{
-  $("authSubmit").disabled=false;
- }
+ }catch(e){$("authMessage").textContent=showError(e)}
+ finally{$("authSubmit").disabled=false}
 });
 
 $("forgotBtn").onclick=async()=>{
  const email=$("authEmail").value.trim();
  if(!email)return toast("আগে Email Address লিখুন");
- try{
-  await sendPasswordResetEmail(auth,email);
-  toast("Password reset link আপনার Email-এ পাঠানো হয়েছে।");
- }catch(e){toast(showError(e))}
+ try{await sendPasswordResetEmail(auth,email);toast("Password reset link আপনার Email-এ পাঠানো হয়েছে।")}
+ catch(e){toast(showError(e))}
 };
 
 /* AUTH STATE */
@@ -636,10 +465,8 @@ onAuthStateChanged(auth,async user=>{
   $("authScreen").classList.remove("hidden");
   return;
  }
-
  $("authScreen").classList.add("hidden");
  $("app").classList.remove("hidden");
-
  await initializeUser(user);
  startAppListeners(user.uid);
 });
@@ -649,10 +476,8 @@ async function initializeUser(user){
   const old=await read("users/"+user.uid);
   if(!old){
    await set(dbRef("users/"+user.uid),{
-    email:user.email||"",
-    displayName:user.displayName||"User",
-    avatar:user.photoURL||"",
-    createdAt:Date.now()
+    email:user.email||"",displayName:user.displayName||"User",
+    avatar:user.photoURL||"",createdAt:Date.now()
    });
   }else{
    userData=old;
@@ -661,74 +486,28 @@ async function initializeUser(user){
    if(!old.displayName&&user.displayName)patchData.displayName=user.displayName;
    if(Object.keys(patchData).length)await update(dbRef("users/"+user.uid),patchData);
   }
- }catch(e){
-  console.error("User initialization:",e);
- }
+ }catch(e){console.error("User initialization:",e)}
 }
 
 /* REALTIME DATA */
 function startAppListeners(uid){
- listen("users/"+uid,v=>{
-  userData=obj(v);
-  renderProfile();
- });
-
- listen("wallets/"+uid+"/balance",v=>{
-  walletBalance=Number(v)||0;
-  renderBalance();
- });
-
- listen("products",v=>{
-  products=obj(v);
-  renderProducts();
- });
-
- listen("categories",v=>{
-  categories=obj(v);
-  renderCategories();
- });
-
- listen("settings/home",v=>{
-  settings=obj(v);
-  renderHome();
- });
-
- listen("settings/notice",v=>{
-  $("noticeText").textContent=typeof v==="string"?v:(v?.text||"Welcome to our store.");
- });
-
- listen("settings/actionLinks",v=>{
-  actionLinks=obj(v);
-  renderPaymentSettings();
-  renderSocialLinks();
- });
-
- listen("orders/"+uid,v=>{
-  orderData=obj(v);
-  renderOrders();
-  renderKeys();
- });
-
- listen("walletTransactions/"+uid,v=>{
-  walletHistory=obj(v);
-  renderHistory();
- });
-
- listen("walletRequests/"+uid,v=>{
-  walletRequests=obj(v);
- });
-
- listen("referralClaims/"+uid,v=>{
-  referralClaims=obj(v);
-  renderReferralClaims();
- });
+ listen("users/"+uid,v=>{userData=obj(v);renderProfile()});
+ listen("wallets/"+uid+"/balance",v=>{walletBalance=Number(v)||0;renderBalance()});
+ listen("products",v=>{products=obj(v);renderProducts()});
+ listen("categories",v=>{categories=obj(v);renderCategories()});
+ listen("settings/home",v=>{settings=obj(v);renderHome()});
+ listen("settings/notice",v=>{$("noticeText").textContent=typeof v==="string"?v:(v?.text||"Welcome to our store.")});
+ listen("settings/actionLinks",v=>{actionLinks=obj(v);renderPaymentSettings();renderSocialLinks()});
+ listen("orders/"+uid,v=>{orderData=obj(v);renderOrders();renderKeys()});
+ listen("walletTransactions/"+uid,v=>{walletHistory=obj(v);renderHistory()});
+ listen("walletRequests/"+uid,v=>{walletRequests=obj(v)});
+ listen("referralClaims/"+uid,v=>{referralClaims=obj(v);renderReferralClaims()});
 }
 
 /* HOME SETTINGS */
 function renderHome(){
  $("heroTitle").textContent=settings.title||"Welcome to Developer ZXER";
  $("heroSubtitle").textContent=settings.subtitle||"Your premium digital store. Explore products and services.";
-
  const banner=$("heroBanner");
  const url=settings.bannerImage||"";
  if(url){
@@ -744,11 +523,8 @@ function renderHome(){
 function renderPaymentSettings(){
  $("bkashDisplay").textContent=actionLinks.bkashNumber||"Not configured";
  $("nagadDisplay").textContent=actionLinks.nagadNumber||"Not configured";
- $("paymentInstructionsDisplay").textContent=
-  actionLinks.paymentInstructions||"Send Money করার পর Transaction ID Submit করুন।";
- $("instantPaymentInfo").textContent=
-  "bKash: "+(actionLinks.bkashNumber||"Not configured")+
-  " | Nagad: "+(actionLinks.nagadNumber||"Not configured");
+ $("paymentInstructionsDisplay").textContent=actionLinks.paymentInstructions||"Send Money করার পর Transaction ID Submit করুন।";
+ $("instantPaymentInfo").textContent="bKash: "+(actionLinks.bkashNumber||"Not configured")+" | Nagad: "+(actionLinks.nagadNumber||"Not configured");
 }
 
 function renderSocialLinks(){
@@ -760,7 +536,6 @@ function renderSocialLinks(){
   ["All Updates",actionLinks.updatesTelegram],
   ["Free Referral",actionLinks.freeReferralUrl]
  ].filter(x=>x[1]);
-
  $("socialLinks").innerHTML=items.length?items.map(([name,url])=>`
   <div class="item">
    <div class="item-title">${safe(name)}</div>
@@ -771,8 +546,9 @@ function renderSocialLinks(){
 
 /* BALANCE */
 function renderBalance(){
- $("topBalance").textContent=Number(walletBalance).toLocaleString("en-US",{minimumFractionDigits:2});
- $("profileBalance").textContent=Number(walletBalance).toLocaleString("en-US",{minimumFractionDigits:2});
+ const amount=Number(walletBalance).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ $("topBalance").textContent=amount;
+ $("profileBalance").textContent=amount;
 }
 
 /* PROFILE */
@@ -782,7 +558,6 @@ function renderProfile(){
  $("profileEmail").textContent=userData.email||currentUser?.email||"";
  $("editName").value=name;
  $("editAvatar").value=userData.avatar||"";
-
  const avatar=$("profileAvatar");
  if(userData.avatar){
   avatar.innerHTML=`<img src="${safe(userData.avatar)}" alt="Avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
@@ -796,13 +571,8 @@ window.saveProfile=async()=>{
  const name=$("editName").value.trim();
  const avatar=$("editAvatar").value.trim();
  if(!name)return toast("Name required");
-
  try{
-  await update(dbRef("users/"+currentUser.uid),{
-   displayName:name,
-   avatar,
-   updatedAt:Date.now()
-  });
+  await update(dbRef("users/"+currentUser.uid),{displayName:name,avatar,updatedAt:Date.now()});
   await updateProfile(currentUser,{displayName:name,photoURL:avatar||null});
   toast("Profile updated successfully");
  }catch(e){toast(showError(e))}
@@ -817,12 +587,10 @@ window.logoutUser=async()=>{
 function renderCategories(){
  const list=$("categoryList");
  let html=`<button class="category ${currentCategory==="all"?"active":""}" data-category="all">All</button>`;
-
  for(const [id,c] of entries(categories)){
   const name=typeof c==="string"?c:(c.name||id);
   html+=`<button class="category ${currentCategory===name?"active":""}" data-category="${safe(name)}">${safe(name)}</button>`;
  }
-
  list.innerHTML=html;
  list.querySelectorAll("[data-category]").forEach(btn=>{
   btn.onclick=()=>{
@@ -834,9 +602,7 @@ function renderCategories(){
 }
 
 /* PRODUCTS */
-function productCategory(p){
- return String(p.category||"").trim().toLowerCase();
-}
+function productCategory(p){return String(p.category||"").trim().toLowerCase()}
 
 function renderProducts(){
  const query=$("productSearch").value.trim().toLowerCase();
@@ -845,22 +611,17 @@ function renderProducts(){
   const name=String(p.name||"").toLowerCase();
   const category=productCategory(p);
   const selected=String(currentCategory).trim().toLowerCase();
-  const matchesCategory=selected==="all"||category===selected;
-  return matchesCategory&&(name.includes(query)||category.includes(query));
+  return (selected==="all"||category===selected)&&(name.includes(query)||category.includes(query));
  });
-
  $("productCount").textContent=list.length+" PRODUCTS";
-
  if(!list.length){
   $("productGrid").innerHTML='<div class="empty" style="grid-column:1/-1">No products found.</div>';
   return;
  }
-
  $("productGrid").innerHTML=list.map(([id,p])=>{
   const image=p.imageUrl||p.imageData||"";
   return `<article class="product">
-   ${image?`<img src="${safe(image)}" alt="${safe(p.name||"Product")}" loading="lazy" onerror="this.style.display='none'">`:
-   '<div style="height:125px;background:#0b1628;display:grid;place-items:center;font-size:32px">📦</div>'}
+   ${image?`<img src="${safe(image)}" alt="${safe(p.name||"Product")}" loading="lazy" onerror="this.style.display='none'">`:'<div style="height:125px;background:#0b1628;display:grid;place-items:center;font-size:32px">📦</div>'}
    <div class="product-info">
     <div class="product-name">${safe(p.name||"Product")}</div>
     <div class="product-category">${safe(p.category||"General")}</div>
@@ -875,21 +636,19 @@ window.openProduct=encodedId=>{
  const id=decodeURIComponent(encodedId);
  const p=products[id];
  if(!p||p.active===false)return toast("Product not available");
-
  selectedProduct={id,...p};
-
  $("modalProductName").textContent=p.name||"Product Details";
  $("modalProductDescription").textContent=p.description||"No description available.";
  $("modalProductCategory").textContent="Category: "+(p.category||"General");
  $("modalProductPrice").textContent="Price: "+money(p.price);
-
  const image=p.imageUrl||p.imageData||"";
  $("modalProductImage").src=image;
  $("modalProductImage").style.display=image?"block":"none";
-
  $("orderPaymentMethod").value="instant";
  $("instantFields").classList.remove("hidden");
+ $("placeOrderBtn").textContent="Submit Instant Payment Order";
  $("orderTrx").value="";
+ $("walletPurchaseInfo").textContent="";
  $("productModal").classList.add("show");
 };
 
@@ -897,6 +656,9 @@ $("orderPaymentMethod").addEventListener("change",()=>{
  const wallet=$("orderPaymentMethod").value==="wallet";
  $("instantFields").classList.toggle("hidden",wallet);
  $("placeOrderBtn").textContent=wallet?"Wallet Purchase":"Submit Instant Payment Order";
+ $("walletPurchaseInfo").textContent=wallet
+  ?"Wallet থেকে "+money(selectedProduct?.price)+" কাটা হবে। Purchase করার আগে আপনার Balance যাচাই করুন।"
+  :"";
 });
 
 window.closeModal=id=>$(id).classList.remove("show");
@@ -908,38 +670,124 @@ window.placeOrder=async()=>{
 
  const method=$("orderPaymentMethod").value;
  const p=selectedProduct;
- const price=Number(p.price)||0;
+ const price=Number(p.price);
 
- if(price<0)return toast("Invalid product price");
+ if(!Number.isFinite(price)||price<0)return toast("Invalid product price");
+ if(p.active===false)return toast("Product not available");
+
+ const uid=currentUser.uid;
 
  if(method==="wallet"){
-  return toast("Wallet purchase এখন নিরাপদ Server-side processing ছাড়া চালু করা যাবে না।");
+  if(walletBalance<price)return toast("আপনার Wallet Balance পর্যাপ্ত নয়। আগে Add Fund করুন।");
+  if(!confirm("আপনি কি "+money(price)+" দিয়ে Wallet Balance থেকে এই Product কিনতে চান?"))return;
+
+  submitting=true;
+  $("placeOrderBtn").disabled=true;
+
+  let debitCompleted=false;
+  let orderRef=null;
+  let transactionRef=null;
+
+  try{
+   // Create order ID before debit, so the same order reference can be used.
+   orderRef=push(dbRef("orders/"+uid));
+   const orderId=orderRef.key;
+
+   // Atomically check and deduct the current wallet balance.
+   const balanceRef=dbRef("wallets/"+uid+"/balance");
+   const result=await runTransaction(balanceRef,current=>{
+    const balance=Number(current)||0;
+    if(balance<price)return;
+    return Number((balance-price).toFixed(2));
+   });
+
+   if(!result.committed){
+    throw new Error("INSUFFICIENT_WALLET_BALANCE");
+   }
+
+   debitCompleted=true;
+
+   // Write the paid wallet order for Admin delivery.
+   await set(orderRef,{
+    productId:p.id,
+    productName:p.name||"Product",
+    price,
+    paymentMethod:"wallet",
+    paymentStatus:"paid",
+    trxId:"",
+    status:"pending_delivery",
+    createdAt:Date.now()
+   });
+
+   // Add wallet debit history.
+   transactionRef=push(dbRef("walletTransactions/"+uid));
+   await set(transactionRef,{
+    type:"debit",
+    amount:price,
+    reason:"Purchase: "+(p.name||"Product"),
+    orderId,
+    createdAt:Date.now()
+   });
+
+   toast("Purchase successful! Admin will deliver your key/download.");
+   closeModal("productModal");
+   showPage("orders");
+
+  }catch(e){
+   console.error("Wallet purchase error:",e);
+
+   // If balance was deducted but saving the order failed, attempt to refund.
+   if(debitCompleted){
+    try{
+     await runTransaction(dbRef("wallets/"+uid+"/balance"),current=>{
+      const balance=Number(current)||0;
+      return Number((balance+price).toFixed(2));
+     });
+     const refundRef=push(dbRef("walletTransactions/"+uid));
+     await set(refundRef,{
+      type:"credit",
+      amount:price,
+      reason:"Refund: Order could not be completed",
+      createdAt:Date.now()
+     });
+     toast("Order failed. Wallet refund attempted.");
+    }catch(refundError){
+     console.error("Wallet refund error:",refundError);
+     toast("Order saving failed. Please contact Admin to check your wallet.");
+    }
+   }else if(e.message==="INSUFFICIENT_WALLET_BALANCE"){
+    toast("আপনার Wallet Balance পর্যাপ্ত নয়।");
+   }else{
+    toast(showError(e));
+   }
+  }finally{
+   submitting=false;
+   $("placeOrderBtn").disabled=false;
+  }
+  return;
  }
 
+ // Instant payment order: payment remains pending until Admin approval.
  const paymentMethod=$("instantMethod").value;
  const trxId=$("orderTrx").value.trim();
-
  if(!trxId)return toast("Transaction ID required");
-
  if(!confirm("আপনার Order Request Submit করবেন?"))return;
 
  submitting=true;
  $("placeOrderBtn").disabled=true;
 
  try{
-  const orderRef=push(dbRef("orders/"+currentUser.uid));
-  const orderId=orderRef.key;
-
+  const orderRef=push(dbRef("orders/"+uid));
   await set(orderRef,{
    productId:p.id,
    productName:p.name||"Product",
    price,
    paymentMethod,
+   paymentStatus:"pending",
    trxId,
    status:"pending",
    createdAt:Date.now()
   });
-
   toast("Order submitted. Admin verification pending.");
   closeModal("productModal");
   showPage("orders");
@@ -954,81 +802,81 @@ window.placeOrder=async()=>{
 window.submitWalletRequest=async()=>{
  if(!currentUser)return;
  if(submitting)return;
-
  const amount=Number($("fundAmount").value);
  const method=$("fundMethod").value;
  const trxId=$("fundTrx").value.trim();
-
  if(!Number.isFinite(amount)||amount<=0)return toast("Enter a valid amount");
  if(!trxId)return toast("Transaction ID required");
-
  if(!confirm("Wallet Request Submit করবেন?"))return;
-
  submitting=true;
  $("submitFundBtn").disabled=true;
-
  try{
   const requestRef=push(dbRef("walletRequests/"+currentUser.uid));
-  await set(requestRef,{
-   amount,
-   method,
-   trxId,
-   status:"pending",
-   requestedAt:Date.now()
-  });
-
+  await set(requestRef,{amount,method,trxId,status:"pending",requestedAt:Date.now()});
   $("fundAmount").value="";
   $("fundTrx").value="";
   toast("Wallet request submitted. Admin approval pending.");
  }catch(e){toast(showError(e))}
- finally{
-  submitting=false;
-  $("submitFundBtn").disabled=false;
- }
+ finally{submitting=false;$("submitFundBtn").disabled=false}
 };
+
+/* ORDER STATUS DISPLAY */
+function orderStatus(o){
+ if(o.paymentMethod==="wallet"&&o.paymentStatus==="paid"&&o.downloadUrl)return "delivered";
+ return String(o.status||"pending").toLowerCase();
+}
+
+function orderPaymentLabel(o){
+ if(o.paymentMethod==="wallet")return "Wallet Balance (Paid)";
+ return (o.paymentMethod||"—")+" (Payment verification)";
+}
 
 /* ORDERS */
 function renderOrders(){
  const list=entries(orderData).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-
  if(!list.length){
   $("ordersList").innerHTML='<div class="empty">You have no orders yet.</div>';
   return;
  }
-
- $("ordersList").innerHTML=list.map(([id,o])=>`
-  <div class="item">
+ $("ordersList").innerHTML=list.map(([id,o])=>{
+  const status=orderStatus(o);
+  const hasDelivery=!!o.downloadUrl&&(status==="approved"||status==="delivered");
+  const paymentStatus=o.paymentStatus||(o.paymentMethod==="wallet"?"paid":"pending");
+  return `<div class="item">
    <div class="item-title">${safe(o.productName||"Product Order")}</div>
    <div class="item-meta">
     Order ID: ${safe(id)}<br>
     Amount: ${money(o.price)}<br>
-    Method: ${safe(o.paymentMethod||"—")}<br>
-    Transaction ID: ${safe(o.trxId||"—")}<br>
+    Method: ${safe(orderPaymentLabel(o))}<br>
+    Payment: ${safe(paymentStatus)}<br>
+    ${o.trxId?"Transaction ID: "+safe(o.trxId)+"<br>":""}
     Date: ${o.createdAt?new Date(o.createdAt).toLocaleString():"—"}
    </div>
-   <p><span class="pill ${statusClass(o.status)}">${safe(o.status||"pending")}</span></p>
-   ${o.status==="approved"&&o.downloadUrl?`
-    <a class="btn small" href="${safe(o.downloadUrl)}" target="_blank" rel="noopener noreferrer">Open Delivery / Download</a>
-   `:""}
-  </div>
- `).join("");
+   <p><span class="pill ${safe(status)}">${safe(status.replace(/_/g," "))}</span></p>
+   ${hasDelivery?`<a class="btn small" href="${safe(o.downloadUrl)}" target="_blank" rel="noopener noreferrer">Open Delivery / Download</a>`:""}
+  </div>`;
+ }).join("");
 }
 
-/* KEYS */
+/* KEYS AND DOWNLOADS */
 function renderKeys(){
- const list=entries(orderData).filter(([id,o])=>
-  String(o.status).toLowerCase()==="approved"&&o.downloadUrl
- );
+ const list=entries(orderData).filter(([id,o])=>{
+  const status=String(o.status||"").toLowerCase();
+  const delivered=status==="approved"||status==="delivered";
+  return delivered&&!!o.downloadUrl;
+ }).sort((a,b)=>(b[1].processedAt||b[1].createdAt||0)-(a[1].processedAt||a[1].createdAt||0));
 
  if(!list.length){
   $("keysList").innerHTML='<div class="empty">No delivered keys or downloads yet.</div>';
   return;
  }
-
  $("keysList").innerHTML=list.map(([id,o])=>`
   <div class="item">
    <div class="item-title">${safe(o.productName||"Delivered Product")}</div>
-   <div class="item-meta">Order ID: ${safe(id)}</div>
+   <div class="item-meta">
+    Order ID: ${safe(id)}<br>
+    Payment: ${safe(o.paymentMethod==="wallet"?"Wallet Balance":"Instant Payment")}
+   </div>
    <a href="${safe(o.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="btn small">Open Key / Download</a>
   </div>
  `).join("");
@@ -1037,12 +885,10 @@ function renderKeys(){
 /* WALLET HISTORY */
 function renderHistory(){
  const list=entries(walletHistory).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-
  if(!list.length){
   $("historyList").innerHTML='<div class="empty">No wallet transactions found.</div>';
   return;
  }
-
  $("historyList").innerHTML=list.map(([id,t])=>`
   <div class="item">
    <div class="item-title">${safe(t.reason||t.title||"Wallet Transaction")}</div>
@@ -1059,23 +905,16 @@ function renderHistory(){
 /* REFERRAL */
 window.submitReferral=async()=>{
  if(!currentUser)return;
-
  const code=$("referralInput").value.trim().toUpperCase();
  if(!/^[A-Z0-9_-]{3,32}$/.test(code))return toast("Enter a valid referral code");
-
  try{
   const existing=await read("referralCodes/"+code);
   if(!existing||existing.active===false)return toast("Referral code is invalid or inactive");
-
   const claimRef=push(dbRef("referralClaims/"+currentUser.uid));
   await set(claimRef,{
-   code,
-   uid:currentUser.uid,
-   email:currentUser.email||"",
-   status:"pending",
-   submittedAt:Date.now()
+   code,uid:currentUser.uid,email:currentUser.email||"",
+   status:"pending",submittedAt:Date.now()
   });
-
   $("referralInput").value="";
   toast("Referral claim submitted.");
  }catch(e){toast(showError(e))}
@@ -1083,17 +922,15 @@ window.submitReferral=async()=>{
 
 function renderReferralClaims(){
  const list=entries(referralClaims).sort((a,b)=>(b[1].submittedAt||0)-(a[1].submittedAt||0));
-
  if(!list.length){
   $("myClaims").innerHTML='<div class="empty">No referral claims found.</div>';
   return;
  }
-
  $("myClaims").innerHTML=list.map(([id,c])=>`
   <div class="item">
    <div class="item-title">Code: ${safe(c.code||"—")}</div>
    <div class="item-meta">Date: ${c.submittedAt?new Date(c.submittedAt).toLocaleString():"—"}</div>
-   <span class="pill ${statusClass(c.status)}">${safe(c.status||"pending")}</span>
+   <span class="pill ${safe(String(c.status||"pending").toLowerCase())}">${safe(c.status||"pending")}</span>
   </div>
  `).join("");
 }
@@ -1103,11 +940,9 @@ window.showPage=name=>{
  currentPage=name;
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $("page-"+name)?.classList.add("active");
-
  document.querySelectorAll(".bottom-nav [data-page]").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===name);
  });
-
  if(name==="home")window.scrollTo({top:0,behavior:"smooth"});
 };
 
