@@ -1,500 +1,402 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080e1c">
-<title>Developer ZXER Admin</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Developer ZXER | Admin Panel</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+
 :root{
- --bg:#080e1c;
- --panel:#101b30;
- --panel2:#14243d;
- --blue:#1688ff;
- --cyan:#00d5ff;
- --text:#f3f7ff;
- --muted:#91a4c2;
- --line:#223653;
- --green:#20d69a;
- --red:#ff5572;
- --yellow:#ffc857;
+  --bg:#080e1c;
+  --panel:#101a2d;
+  --panel2:#14213a;
+  --border:#253550;
+  --text:#f4f7ff;
+  --muted:#91a2bd;
+  --blue:#2684ff;
+  --cyan:#35c9ff;
+  --green:#19c887;
+  --red:#ff5570;
+  --yellow:#ffbd4a;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;min-height:100vh
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
 }
-button,input,textarea,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
 #loginScreen{
- min-height:100vh;display:grid;place-items:center;padding:18px
+  min-height:100vh;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(circle at top,#17345c 0,#080e1c 55%);
 }
 .login-card{
- width:100%;max-width:420px;background:var(--panel);
- border:1px solid var(--line);border-radius:22px;padding:23px
+  width:100%;max-width:390px;background:var(--panel);
+  border:1px solid var(--border);border-radius:22px;padding:28px;
+  box-shadow:0 20px 60px #0007;
 }
-.logo{text-align:center;font-size:23px;font-weight:900;margin:8px 0}
+.logo{
+  font-family:Rajdhani,sans-serif;font-size:30px;font-weight:700;
+  color:white;letter-spacing:1px;
+}
 .logo span{color:var(--cyan)}
-.sub{text-align:center;color:var(--muted);font-size:10px;margin-bottom:22px}
-.field{margin:12px 0}
-.field label{
- display:block;font-size:10px;font-weight:800;
- color:#b9cbe4;margin-bottom:7px
+.login-card p{color:var(--muted);font-size:13px}
+input,select,textarea{
+  width:100%;padding:12px 13px;border-radius:10px;
+  background:#091426;color:white;border:1px solid var(--border);
+  outline:none;margin:6px 0 13px;
 }
-.field input,.field textarea,.field select{
- width:100%;background:#091426;color:white;
- border:1px solid var(--line);border-radius:11px;
- padding:12px;font-size:12px;outline:none
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:90px;resize:vertical}
+button.primary,.primary{
+  background:linear-gradient(120deg,var(--blue),#1761d8);
+  color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;
 }
-.field textarea{min-height:85px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue)}
-.field select option{background:#101b30}
-.btn{
- border:0;border-radius:11px;padding:11px 14px;
- color:white;font-size:11px;font-weight:800;
- background:linear-gradient(100deg,var(--blue),#0757c9)
+button.secondary{
+  background:#1a2b46;color:white;border:1px solid var(--border);
+  border-radius:9px;padding:10px 13px;
 }
-.btn.full{width:100%;margin-top:10px}
-.btn.secondary{background:#1b2b45;border:1px solid var(--line)}
-.btn.green{background:#087d60}
-.btn.red{background:#a92e49}
-.btn.yellow{background:#8a6417}
-.btn.small{padding:8px 10px;font-size:10px}
-#adminApp{display:none;min-height:100vh}
+button.danger{
+  background:#4b1d2b;color:#ff9cab;border:1px solid #783044;
+  border-radius:9px;padding:9px 12px;
+}
+button.success{
+  background:#123c34;color:#62e4b5;border:1px solid #1d6957;
+  border-radius:9px;padding:9px 12px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+#app{display:none;min-height:100vh}
 .sidebar{
- position:fixed;top:0;bottom:0;left:0;width:245px;
- background:#0b1424;border-right:1px solid var(--line);
- padding:18px 13px;overflow-y:auto;z-index:50
+  width:245px;position:fixed;inset:0 auto 0 0;
+  background:#0b1425;border-right:1px solid var(--border);
+  padding:20px 13px;overflow-y:auto;z-index:20;
 }
-.sidebar-logo{
- font-size:18px;font-weight:900;padding:9px 7px 18px;
- border-bottom:1px solid var(--line);margin-bottom:15px
-}
-.sidebar-logo span{color:var(--cyan)}
-.nav-title{
- color:#607695;font-size:9px;font-weight:900;
- letter-spacing:1px;padding:13px 9px 7px
-}
+.brand{padding:5px 10px 22px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-title{color:#637794;font-size:10px;font-weight:800;padding:15px 12px 7px;letter-spacing:1.5px}
 .nav-btn{
- display:flex;align-items:center;gap:11px;
- width:100%;border:0;background:transparent;
- color:#a9bad3;padding:12px 11px;border-radius:11px;
- text-align:left;font-size:11px;font-weight:800;margin:3px 0
+  width:100%;display:flex;align-items:center;gap:11px;
+  background:transparent;border:0;color:#9fb0ca;
+  padding:12px;border-radius:10px;text-align:left;margin:2px 0;
+  font-size:13px;font-weight:600;
 }
-.nav-btn.active,.nav-btn:hover{background:#17365b;color:white}
-.nav-btn .ico{width:20px;text-align:center;font-size:16px}
-.main{
- margin-left:245px;padding:20px;max-width:1500px
+.nav-btn:hover,.nav-btn.active{background:#18345b;color:white}
+.nav-btn.active{box-shadow:inset 3px 0 var(--cyan)}
+.main{margin-left:245px;padding:24px;max-width:1600px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.topbar h1{font-size:23px;margin:0}
+.topbar small{color:var(--muted)}
+.content-section{display:none}
+.content-section.active{display:block}
+.cards{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;margin-bottom:22px;
 }
-.topbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:20px
+.stat-card,.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:17px;
 }
-.topbar h1{font-size:20px;margin:0}
-.topbar small{color:var(--muted);font-size:10px}
-.menu-btn{display:none}
-.page{display:none}
-.page.active{display:block}
-.card{
- background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:16px;margin-bottom:14px
+.stat-card small{color:var(--muted);font-size:12px}
+.stat-card strong{display:block;font-size:25px;margin-top:10px}
+.panel{margin-bottom:17px}
+.panel h3{margin:0 0 15px;font-size:15px}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:15px;
 }
-.card h2{font-size:14px;margin:0 0 14px}
-.stats{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;margin-bottom:15px
-}
-.stat{
- background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:15px;min-width:0
-}
-.stat .icon{font-size:20px}
-.stat .number{font-size:22px;font-weight:900;margin:9px 0 4px;overflow-wrap:anywhere}
-.stat .label{font-size:10px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.item{padding:13px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.item-title{font-size:12px;font-weight:800;margin-bottom:6px;overflow-wrap:anywhere}
-.meta{font-size:10px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.badge{
- display:inline-block;border-radius:30px;padding:5px 9px;
- font-size:9px;font-weight:900;background:#263650;color:#c9d8ed
-}
-.badge.pending{background:#463515;color:#ffd477}
-.badge.approved{background:#103d35;color:#62e8bb}
-.badge.rejected{background:#4a2030;color:#ff9aab}
-.badge.active{background:#103d35;color:#62e8bb}
-.badge.inactive{background:#4a2030;color:#ff9aab}
-.search{
- width:100%;background:#091426;color:white;
- border:1px solid var(--line);border-radius:11px;
- padding:12px;font-size:11px;margin-bottom:12px
-}
+.panel-head h3{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{
- padding:11px;text-align:left;border-bottom:1px solid var(--line);
- font-size:10px;vertical-align:top
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+th{color:#8fa4c3;font-size:11px;text-transform:uppercase}
+td{color:#dce6f7}
+td small{color:var(--muted)}
+.badge{
+  display:inline-block;padding:5px 8px;border-radius:30px;
+  font-size:10px;font-weight:800;background:#26344c;color:#b8c9e2;
 }
-th{color:var(--muted);font-weight:900}
-td{color:#d9e5f5}
-.empty{text-align:center;padding:22px;color:var(--muted);font-size:11px}
-.notice{
- background:#102a45;border:1px solid #15558a;
- color:#b9dcff;border-radius:12px;padding:12px;
- font-size:10px;line-height:1.7;margin-bottom:13px
-}
-.product-image{
- width:65px;height:55px;object-fit:cover;
- border-radius:9px;background:#091426
-}
-.modal{
- position:fixed;inset:0;z-index:100;background:#000b;
- display:none;align-items:center;justify-content:center;padding:12px
-}
-.modal.show{display:flex}
-.modal-box{
- width:100%;max-width:520px;max-height:90vh;overflow:auto;
- background:var(--panel);border:1px solid var(--line);
- border-radius:19px;padding:18px
-}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.modal-head h2{font-size:15px;margin:0}
-.close{background:#263650;color:white;border:0;border-radius:9px;padding:8px 11px}
+.badge.green{background:#123b32;color:#62e4b5}
+.badge.red{background:#451e2b;color:#ff9cab}
+.badge.yellow{background:#49371b;color:#ffd17b}
+.badge.blue{background:#17365e;color:#83bdff}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{font-size:11px}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid .full{grid-column:1/-1}
+label{display:block;font-size:11px;color:#a7b8d1;margin-bottom:4px}
+.mobile-menu{display:none}
 #toast{
- display:none;position:fixed;bottom:20px;left:50%;
- transform:translateX(-50%);z-index:150;
- background:#1a2c45;border:1px solid #315477;
- padding:12px 17px;border-radius:12px;font-size:11px;
- max-width:90%;text-align:center
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#18345b;border:1px solid #3269a8;color:white;
+  padding:12px 18px;border-radius:12px;z-index:100;
+  display:none;max-width:90%;font-size:13px;
 }
-@media(max-width:850px){
- .sidebar{width:215px}
- .main{margin-left:215px;padding:15px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){
+  .sidebar{width:220px}
+  .main{margin-left:220px;padding:17px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- .sidebar{
-  transform:translateX(-100%);width:260px;
-  transition:transform .25s
- }
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;padding:13px}
- .menu-btn{display:block}
- .topbar h1{font-size:17px}
- .grid2{grid-template-columns:1fr}
+  .sidebar{transform:translateX(-100%);transition:.25s;width:260px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:15px}
+  .mobile-menu{display:inline-block}
+  .topbar h1{font-size:19px}
+  .cards{gap:9px}
+  .stat-card{padding:13px}
+  .stat-card strong{font-size:21px}
+  .grid2,.form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
-<section id="loginScreen">
- <div class="login-card">
-  <div class="logo">DEVELOPER <span>ZXER</span></div>
-  <div class="sub">SECURE ADMIN CONTROL PANEL</div>
-
-  <div class="notice">
-   Admin account দিয়ে Login করুন। Firebase Database-এর admins node-এ আপনার UID-এর value true থাকতে হবে।
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="logo">DEVELOPER <span>ZXER</span></div>
+    <p>Secure Administrator Control Panel</p>
+    <form id="loginForm">
+      <label>Admin Email</label>
+      <input id="loginEmail" type="email" placeholder="Admin email" required>
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="Password" required>
+      <button class="primary" style="width:100%" id="loginBtn">LOGIN TO ADMIN</button>
+    </form>
+    <p id="loginError"></p>
   </div>
-
-  <div class="field">
-   <label>ADMIN EMAIL</label>
-   <input id="adminEmail" type="email" placeholder="Enter admin email">
-  </div>
-
-  <div class="field">
-   <label>PASSWORD</label>
-   <input id="adminPassword" type="password" placeholder="Enter password">
-  </div>
-
-  <button class="btn full" id="loginBtn" onclick="adminLogin()">LOGIN TO ADMIN PANEL</button>
-  <p id="loginMessage" class="meta"></p>
- </div>
-</section>
-
-<!-- ADMIN APPLICATION -->
-<div id="adminApp">
-
- <aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">DEVELOPER <span>ZXER</span></div>
-
-  <div class="nav-title">MAIN</div>
-  <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-  <button class="nav-btn" data-page="orders"><span class="ico">📦</span>Product Orders</button>
-  <button class="nav-btn" data-page="walletRequests"><span class="ico">💳</span>Wallet Requests</button>
-  <button class="nav-btn" data-page="transactions"><span class="ico">📜</span>Wallet Transactions</button>
-  <button class="nav-btn" data-page="users"><span class="ico">👥</span>Manage Users</button>
-
-  <div class="nav-title">STORE MANAGEMENT</div>
-  <button class="nav-btn" data-page="products"><span class="ico">🛍️</span>Products</button>
-  <button class="nav-btn" data-page="categories"><span class="ico">▤</span>Categories</button>
-
-  <div class="nav-title">REFERRAL SYSTEM</div>
-  <button class="nav-btn" data-page="referrals"><span class="ico">🎁</span>Referral Codes</button>
-  <button class="nav-btn" data-page="claims"><span class="ico">🎫</span>Referral Claims</button>
-
-  <div class="nav-title">WEBSITE SETTINGS</div>
-  <button class="nav-btn" data-page="homeSettings"><span class="ico">🏠</span>Home Edit</button>
-  <button class="nav-btn" data-page="paymentSettings"><span class="ico">💰</span>Payment Settings</button>
-  <button class="nav-btn" data-page="actionSettings"><span class="ico">🔗</span>Action Links</button>
-  <button class="nav-btn" data-page="maintenance"><span class="ico">⚙️</span>Maintenance</button>
-
-  <div class="nav-title">ACCOUNT</div>
-  <button class="nav-btn" onclick="adminLogout()"><span class="ico">↪</span>Logout</button>
- </aside>
-
- <main class="main">
-  <header class="topbar">
-   <div class="row">
-    <button class="btn secondary menu-btn" onclick="toggleSidebar()">☰</button>
-    <div>
-     <h1 id="pageTitle">Dashboard</h1>
-     <small id="adminEmailLabel">Admin Panel</small>
-    </div>
-   </div>
-   <button class="btn secondary small" onclick="refreshCurrentPage()">↻ Refresh</button>
-  </header>
-
-  <!-- DASHBOARD -->
-  <section class="page active" id="page-dashboard">
-   <div class="stats">
-    <div class="stat"><div class="icon">👥</div><div class="number" id="statUsers">0</div><div class="label">Total Users</div></div>
-    <div class="stat"><div class="icon">🛍️</div><div class="number" id="statProducts">0</div><div class="label">Products</div></div>
-    <div class="stat"><div class="icon">📦</div><div class="number" id="statOrders">0</div><div class="label">Pending Orders</div></div>
-    <div class="stat"><div class="icon">💳</div><div class="number" id="statWallet">0</div><div class="label">Pending Wallet Requests</div></div>
-   </div>
-
-   <div class="card">
-    <h2>Admin Overview</h2>
-    <div class="grid2">
-     <div class="item"><div class="item-title">Admin Account</div><div class="meta" id="dashboardAdmin">—</div></div>
-     <div class="item"><div class="item-title">Firebase Status</div><span class="badge active">Connected</span></div>
-    </div>
-   </div>
-
-   <div class="card">
-    <h2>Recent Product Orders</h2>
-    <div id="recentOrders" class="empty">Loading...</div>
-   </div>
-
-   <div class="card">
-    <h2>Recent Wallet Requests</h2>
-    <div id="recentWallet" class="empty">Loading...</div>
-   </div>
-  </section>
-
-  <!-- ORDERS -->
-  <section class="page" id="page-orders">
-   <div class="card">
-    <h2>Product Orders</h2>
-    <input class="search" id="orderSearch" placeholder="Search product, user, order ID..." oninput="renderOrders()">
-    <div id="ordersList"><div class="empty">Loading orders...</div></div>
-   </div>
-  </section>
-
-  <!-- WALLET REQUESTS -->
-  <section class="page" id="page-walletRequests">
-   <div class="card">
-    <h2>Wallet Requests</h2>
-    <input class="search" id="walletSearch" placeholder="Search user, transaction ID..." oninput="renderWalletRequests()">
-    <div id="walletRequestsList"><div class="empty">Loading wallet requests...</div></div>
-   </div>
-  </section>
-
-  <!-- TRANSACTIONS -->
-  <section class="page" id="page-transactions">
-   <div class="card">
-    <h2>Wallet Transactions</h2>
-    <input class="search" id="transactionSearch" placeholder="Search transactions..." oninput="renderTransactions()">
-    <div id="transactionsList"><div class="empty">Loading transactions...</div></div>
-   </div>
-  </section>
-
-  <!-- USERS -->
-  <section class="page" id="page-users">
-   <div class="card">
-    <h2>Manage Users</h2>
-    <input class="search" id="userSearch" placeholder="Search user name or email..." oninput="renderUsers()">
-    <div id="usersList"><div class="empty">Loading users...</div></div>
-   </div>
-  </section>
-
-  <!-- PRODUCTS -->
-  <section class="page" id="page-products">
-   <div class="card">
-    <div class="row">
-     <h2>Products Management</h2>
-     <button class="btn small" onclick="openProductEditor()">+ Add Product</button>
-    </div>
-    <input class="search" id="productSearch" placeholder="Search products..." oninput="renderAdminProducts()">
-    <div id="adminProductsList"><div class="empty">Loading products...</div></div>
-   </div>
-  </section>
-
-  <!-- CATEGORIES -->
-  <section class="page" id="page-categories">
-   <div class="card">
-    <h2>Add Category</h2>
-    <div class="field"><label>CATEGORY NAME</label><input id="newCategoryName" placeholder="Enter category name"></div>
-    <button class="btn" onclick="addCategory()">Add Category</button>
-   </div>
-   <div class="card">
-    <h2>All Categories</h2>
-    <div id="categoriesList"><div class="empty">Loading categories...</div></div>
-   </div>
-  </section>
-
-  <!-- REFERRALS -->
-  <section class="page" id="page-referrals">
-   <div class="card">
-    <h2>Create Referral Code</h2>
-    <div class="field"><label>REFERRAL CODE</label><input id="refCode" placeholder="EXAMPLE2026"></div>
-    <div class="grid2">
-     <div class="field"><label>REWARD AMOUNT</label><input id="refReward" type="number" min="0" placeholder="0"></div>
-     <div class="field"><label>MAX USES</label><input id="refMaxUses" type="number" min="1" placeholder="100"></div>
-    </div>
-    <button class="btn" onclick="createReferral()">Create Referral Code</button>
-   </div>
-   <div class="card">
-    <h2>Referral Codes</h2>
-    <div id="referralsList"><div class="empty">Loading referral codes...</div></div>
-   </div>
-  </section>
-
-  <!-- CLAIMS -->
-  <section class="page" id="page-claims">
-   <div class="card">
-    <h2>Referral Claims</h2>
-    <div id="claimsList"><div class="empty">Loading claims...</div></div>
-   </div>
-  </section>
-
-  <!-- HOME SETTINGS -->
-  <section class="page" id="page-homeSettings">
-   <div class="card">
-    <h2>Home Page Settings</h2>
-    <div class="field"><label>HERO TITLE</label><input id="homeTitle" placeholder="Welcome to Developer ZXER"></div>
-    <div class="field"><label>HERO SUBTITLE</label><textarea id="homeSubtitle" placeholder="Your premium digital store"></textarea></div>
-    <div class="field"><label>BANNER IMAGE URL</label><input id="homeBanner" placeholder="https://image-url"></div>
-    <div class="field"><label>NOTICE TEXT</label><textarea id="homeNotice" placeholder="Website notice"></textarea></div>
-    <button class="btn full" onclick="saveHomeSettings()">Save Home Settings</button>
-   </div>
-  </section>
-
-  <!-- PAYMENT SETTINGS -->
-  <section class="page" id="page-paymentSettings">
-   <div class="card">
-    <h2>Payment Settings</h2>
-    <div class="notice">এখানে bKash এবং Nagad Send Money নম্বর সেট করুন। User Panel-এ এই তথ্য দেখানো হবে।</div>
-    <div class="field"><label>BKASH NUMBER</label><input id="setBkash" placeholder="01XXXXXXXXX"></div>
-    <div class="field"><label>NAGAD NUMBER</label><input id="setNagad" placeholder="01XXXXXXXXX"></div>
-    <div class="field"><label>PAYMENT INSTRUCTIONS</label><textarea id="setPaymentInstructions" placeholder="Send Money instructions"></textarea></div>
-    <button class="btn full" onclick="savePaymentSettings()">Save Payment Settings</button>
-   </div>
-  </section>
-
-  <!-- ACTION LINKS -->
-  <section class="page" id="page-actionSettings">
-   <div class="card">
-    <h2>Action Links Settings</h2>
-    <div class="field"><label>GIVEAWAY CHANNEL URL</label><input id="linkGiveawayChannel"></div>
-    <div class="field"><label>GIVEAWAY ACCOUNT URL</label><input id="linkGiveawayAccount"></div>
-    <div class="field"><label>TIKTOK URL</label><input id="linkTiktok"></div>
-    <div class="field"><label>YOUTUBE URL</label><input id="linkYoutube"></div>
-    <div class="field"><label>UPDATES TELEGRAM URL</label><input id="linkUpdates"></div>
-    <div class="field"><label>FREE REFERRAL URL</label><input id="linkReferral"></div>
-    <button class="btn full" onclick="saveActionLinks()">Save Action Links</button>
-   </div>
-  </section>
-
-  <!-- MAINTENANCE -->
-  <section class="page" id="page-maintenance">
-   <div class="card">
-    <h2>Website Maintenance</h2>
-    <div class="field">
-     <label>MAINTENANCE STATUS</label>
-     <select id="maintenanceEnabled">
-      <option value="false">Disabled</option>
-      <option value="true">Enabled</option>
-     </select>
-    </div>
-    <div class="field"><label>MAINTENANCE MESSAGE</label><textarea id="maintenanceMessage"></textarea></div>
-    <button class="btn full" onclick="saveMaintenance()">Save Maintenance Settings</button>
-   </div>
-  </section>
-
- </main>
 </div>
 
-<!-- PRODUCT EDIT MODAL -->
-<div class="modal" id="productModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2 id="productModalTitle">Add Product</h2>
-   <button class="close" onclick="closeModal('productModal')">✕</button>
-  </div>
+<div id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">DEVELOPER <span>ZXER</span></div>
+      <small>ADMIN CONTROL CENTER</small>
+    </div>
 
-  <input type="hidden" id="editProductId">
+    <div class="nav-title">OVERVIEW</div>
+    <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
 
-  <div class="field"><label>PRODUCT NAME</label><input id="productName"></div>
-  <div class="field"><label>CATEGORY</label><select id="productCategory"></select></div>
-  <div class="field"><label>PRICE (BDT)</label><input id="productPrice" type="number" min="0"></div>
-  <div class="field"><label>DESCRIPTION</label><textarea id="productDescription"></textarea></div>
-  <div class="field"><label>IMAGE URL</label><input id="productImage"></div>
-  <div class="field"><label>DOWNLOAD / DELIVERY URL</label><input id="productDownload"></div>
-  <div class="field"><label>SETUP VIDEO URL</label><input id="productVideo"></div>
-  <div class="field"><label>EXPIRY DATE (OPTIONAL)</label><input id="productExpiry" type="datetime-local"></div>
-  <div class="field"><label>PRODUCT STATUS</label>
-   <select id="productActive"><option value="true">Active</option><option value="false">Inactive</option></select>
-  </div>
-  <div class="field"><label>PRODUCT MAINTENANCE</label>
-   <select id="productMaintenance"><option value="false">Disabled</option><option value="true">Enabled</option></select>
-  </div>
-  <div class="field"><label>MAINTENANCE MESSAGE</label><textarea id="productMaintenanceMessage"></textarea></div>
+    <div class="nav-title">MANAGEMENT</div>
+    <button class="nav-btn" data-page="orders">🛒 Product Orders</button>
+    <button class="nav-btn" data-page="walletRequests">💳 Wallet Requests</button>
+    <button class="nav-btn" data-page="transactions">↔ Wallet Transactions</button>
+    <button class="nav-btn" data-page="users">👥 Manage Users</button>
+    <button class="nav-btn" data-page="products">📦 Products</button>
+    <button class="nav-btn" data-page="categories">▤ Categories</button>
 
-  <button class="btn full" onclick="saveProduct()">Save Product</button>
- </div>
-</div>
+    <div class="nav-title">REFERRAL SYSTEM</div>
+    <button class="nav-btn" data-page="referrals">🎟 Referral Codes</button>
+    <button class="nav-btn" data-page="claims">📋 Referral Claims</button>
 
-<!-- WALLET CREDIT MODAL -->
-<div class="modal" id="creditModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>Credit User Wallet</h2>
-   <button class="close" onclick="closeModal('creditModal')">✕</button>
-  </div>
-  <div class="meta" id="creditUserInfo"></div>
-  <input type="hidden" id="creditUid">
-  <div class="field"><label>AMOUNT (BDT)</label><input id="creditAmount" type="number" min="0.01" step="0.01"></div>
-  <div class="field"><label>REASON</label><input id="creditReason" placeholder="Admin wallet credit"></div>
-  <button class="btn full" onclick="creditWallet()">Confirm Wallet Credit</button>
- </div>
+    <div class="nav-title">WEBSITE SETTINGS</div>
+    <button class="nav-btn" data-page="home">🏠 Home Edit</button>
+    <button class="nav-btn" data-page="payments">💰 Payment Settings</button>
+    <button class="nav-btn" data-page="links">🔗 Action Links</button>
+    <button class="nav-btn" data-page="maintenance">⚙ Maintenance</button>
+    <button class="nav-btn" data-page="notice">📢 Notice</button>
+
+    <div class="nav-title">ACCOUNT</div>
+    <button class="nav-btn" id="logoutBtn">↪ Logout</button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="secondary mobile-menu" id="menuBtn">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <small>Developer ZXER Administration</small>
+        </div>
+      </div>
+      <span class="badge green">● Connected</span>
+    </header>
+
+    <section class="content-section active" id="page-dashboard">
+      <div class="cards">
+        <div class="stat-card"><small>Total Users</small><strong id="statUsers">0</strong></div>
+        <div class="stat-card"><small>Total Products</small><strong id="statProducts">0</strong></div>
+        <div class="stat-card"><small>Pending Instant Orders</small><strong id="statOrders">0</strong></div>
+        <div class="stat-card"><small>Pending Wallet Requests</small><strong id="statWallet">0</strong></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Recent Orders</h3><button class="secondary" onclick="goPage('orders')">View All</button></div>
+        <div class="table-wrap" id="recentOrders"></div>
+      </div>
+      <div class="panel">
+        <h3>Recent Wallet Requests</h3>
+        <div class="table-wrap" id="recentWallet"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-orders">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All Product Orders</h3>
+          <button class="secondary" onclick="loadOrders()">Refresh</button>
+        </div>
+        <div class="table-wrap" id="ordersTable"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-walletRequests">
+      <div class="panel">
+        <div class="panel-head"><h3>Wallet Add Fund Requests</h3><button class="secondary" onclick="loadWalletRequests()">Refresh</button></div>
+        <div class="table-wrap" id="walletRequestsTable"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-transactions">
+      <div class="panel">
+        <h3>Wallet Transactions</h3>
+        <div class="table-wrap" id="transactionsTable"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-users">
+      <div class="panel">
+        <div class="panel-head"><h3>Manage Users</h3><input id="userSearch" placeholder="Search user..." style="max-width:220px;margin:0" oninput="renderUsers()"></div>
+        <div class="table-wrap" id="usersTable"></div>
+      </div>
+      <div class="panel">
+        <h3>Manually Add Wallet Balance</h3>
+        <div class="form-grid">
+          <div><label>User UID</label><input id="creditUid" placeholder="User UID"></div>
+          <div><label>Amount</label><input id="creditAmount" type="number" min="1" placeholder="Amount"></div>
+          <div class="full"><label>Reason</label><input id="creditReason" placeholder="Wallet credit reason"></div>
+        </div>
+        <button class="primary" onclick="creditWallet()">Add Balance</button>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-products">
+      <div class="panel">
+        <h3 id="productFormTitle">Add New Product</h3>
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <div><label>Product Name</label><input id="productName" placeholder="Product name"></div>
+          <div><label>Price</label><input id="productPrice" type="number" min="0" placeholder="Price"></div>
+          <div><label>Category</label><select id="productCategory"></select></div>
+          <div><label>Image URL</label><input id="productImage" placeholder="https://..."></div>
+          <div class="full"><label>Description</label><textarea id="productDescription" placeholder="Product description"></textarea></div>
+          <div class="full"><label>Delivery URL (optional default)</label><input id="productDelivery" placeholder="Download URL"></div>
+        </div>
+        <button class="primary" onclick="saveProduct()">Save Product</button>
+        <button class="secondary" onclick="resetProductForm()">Clear</button>
+      </div>
+      <div class="panel">
+        <h3>All Products</h3>
+        <div class="table-wrap" id="productsTable"></div>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-categories">
+      <div class="panel">
+        <h3>Add Category</h3>
+        <input id="categoryName" placeholder="Category name">
+        <button class="primary" onclick="saveCategory()">Add Category</button>
+      </div>
+      <div class="panel"><h3>Categories</h3><div class="table-wrap" id="categoriesTable"></div></div>
+    </section>
+
+    <section class="content-section" id="page-referrals">
+      <div class="panel">
+        <h3>Create Referral Code</h3>
+        <div class="form-grid">
+          <div><label>Referral Code</label><input id="refCode" placeholder="ZXER2026"></div>
+          <div><label>Reward Amount</label><input id="refReward" type="number" min="0" placeholder="Reward"></div>
+          <div><label>Maximum Claims</label><input id="refLimit" type="number" min="1" placeholder="Limit"></div>
+        </div>
+        <button class="primary" onclick="saveReferral()">Create Code</button>
+      </div>
+      <div class="panel"><h3>Referral Codes</h3><div class="table-wrap" id="referralsTable"></div></div>
+    </section>
+
+    <section class="content-section" id="page-claims">
+      <div class="panel"><h3>Referral Claims</h3><div class="table-wrap" id="claimsTable"></div></div>
+    </section>
+
+    <section class="content-section" id="page-home">
+      <div class="panel">
+        <h3>Home Page Content</h3>
+        <label>Hero Title</label><input id="homeTitle" placeholder="Hero title">
+        <label>Hero Subtitle</label><textarea id="homeSubtitle" placeholder="Subtitle"></textarea>
+        <label>Hero Button Text</label><input id="homeButton" placeholder="Button text">
+        <label>Hero Button Link</label><input id="homeButtonLink" placeholder="Link">
+        <label>Hero Image URL</label><input id="homeImage" placeholder="Image URL">
+        <button class="primary" onclick="saveHome()">Save Home Settings</button>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-payments">
+      <div class="panel">
+        <h3>Payment Settings</h3>
+        <label>bKash Number</label><input id="bkashNumber" placeholder="bKash number">
+        <label>Nagad Number</label><input id="nagadNumber" placeholder="Nagad number">
+        <label>Payment Instructions</label><textarea id="paymentInstructions" placeholder="Payment instructions"></textarea>
+        <button class="primary" onclick="savePayments()">Save Payment Settings</button>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-links">
+      <div class="panel">
+        <h3>Action Links</h3>
+        <label>WhatsApp URL</label><input id="linkWhatsapp" placeholder="https://...">
+        <label>Telegram URL</label><input id="linkTelegram" placeholder="https://...">
+        <label>Facebook URL</label><input id="linkFacebook" placeholder="https://...">
+        <label>Support URL</label><input id="linkSupport" placeholder="https://...">
+        <button class="primary" onclick="saveLinks()">Save Action Links</button>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-maintenance">
+      <div class="panel">
+        <h3>Maintenance Mode</h3>
+        <label>Maintenance Status</label>
+        <select id="maintenanceEnabled">
+          <option value="false">OFF - Website Active</option>
+          <option value="true">ON - Maintenance</option>
+        </select>
+        <label>Maintenance Message</label>
+        <textarea id="maintenanceMessage"></textarea>
+        <button class="primary" onclick="saveMaintenance()">Save Maintenance Settings</button>
+      </div>
+    </section>
+
+    <section class="content-section" id="page-notice">
+      <div class="panel">
+        <h3>Website Notice</h3>
+        <label>Notice Text</label><textarea id="noticeText" placeholder="Write notice..."></textarea>
+        <label>Notice Status</label>
+        <select id="noticeEnabled"><option value="true">Enabled</option><option value="false">Disabled</option></select>
+        <button class="primary" onclick="saveNotice()">Save Notice</button>
+      </div>
+    </section>
+  </main>
 </div>
 
 <div id="toast"></div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-
 import {
- getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
+  getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
- getDatabase,ref,get,set,update,push,remove,
- runTransaction,onValue
+  getDatabase,ref,get,set,update,push,remove,
+  runTransaction,onValue
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
 
-/* FIREBASE CONFIG */
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
 const firebaseConfig={
  apiKey:"AIzaSyCY7gl6V_WANX6B_irbNdap8z7pZfSb5Os",
  authDomain:"devzxer-9d8e9.firebaseapp.com",
@@ -509,914 +411,554 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
-const $=id=>document.getElementById(id);
-const r=p=>ref(db,p);
-const obj=v=>v&&typeof v==="object"?v:{};
-const entries=v=>Object.entries(obj(v));
-const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-const money=v=>"৳"+Number(v||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 
-let admin=null;
-let users={};
-let products={};
-let categories={};
-let orders={};
-let walletRequests={};
-let wallets={};
-let transactions={};
-let referralCodes={};
-let referralClaims={};
-let actionLinks={};
-let homeSettings={};
-let maintenance={};
-let busy=false;
-let activePage="dashboard";
-let listeners=[];
+let adminUser=null;
+let users={},products={},categories={},orders={},walletRequests={},
+walletTransactions={},referrals={},claims={};
+
+const $=id=>document.getElementById(id);
+const dbRef=path=>ref(db,path);
+const entries=obj=>Object.entries(obj||{});
+const money=n=>"৳"+(Number(n)||0).toLocaleString("en-BD");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stamp=t=>t?new Date(t).toLocaleString():"—";
 
 function toast(msg){
- const t=$("toast");
- t.textContent=msg;t.style.display="block";
- clearTimeout(window.__toastTimer);
- window.__toastTimer=setTimeout(()=>t.style.display="none",3200);
+  $("toast").textContent=msg;
+  $("toast").style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>$("toast").style.display="none",3000);
 }
-
-function errorText(e){
- console.error(e);
- if(e?.code==="PERMISSION_DENIED"||String(e?.code).includes("permission-denied"))
-  return "Permission denied. Firebase Rules যাচাই করুন।";
- if(String(e?.code).includes("network"))return "Network connection error.";
- return e?.message||"Something went wrong.";
+function statusBadge(status){
+  const s=String(status||"pending").toLowerCase();
+  let cls=s==="approved"||s==="paid"||s==="delivered"||s==="completed"?"green":
+          s==="rejected"||s==="failed"?"red":
+          s==="pending"||s==="pending_delivery"?"yellow":"blue";
+  return `<span class="badge ${cls}">${safe(s.replaceAll("_"," "))}</span>`;
 }
+function pathValue(path,value){return set(dbRef(path),value)}
+function showError(e){console.error(e);return e?.message||"Something went wrong";}
 
-async function read(path){
- const s=await get(r(path));
- return s.exists()?s.val():null;
-}
-
-function listen(path,callback){
- const unsub=onValue(r(path),s=>callback(s.exists()?s.val():null),e=>{
-  console.error(path,e);
-  toast("Database read error: "+e.message);
- });
- listeners.push(unsub);
-}
-
-function stopListeners(){
- listeners.forEach(fn=>{try{fn()}catch(e){}});
- listeners=[];
-}
-
-/* AUTHENTICATION */
-window.adminLogin=async()=>{
- const email=$("adminEmail").value.trim();
- const password=$("adminPassword").value;
- if(!email||!password)return $("loginMessage").textContent="Email and password required.";
-
- $("loginBtn").disabled=true;
- $("loginMessage").textContent="Verifying account...";
-
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  const marker=await read("admins/"+result.user.uid);
-
-  if(marker!==true){
-   await signOut(auth);
-   $("loginMessage").textContent="Access denied. This account is not an authorized admin.";
-   return;
-  }
-
-  admin=result.user;
-  showAdmin();
- }catch(e){
-  $("loginMessage").textContent=errorText(e);
- }finally{
-  $("loginBtn").disabled=false;
- }
-};
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  $("loginBtn").disabled=true;
+  $("loginError").textContent="";
+  try{
+    await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+  }catch(e){$("loginError").textContent=showError(e);}
+  finally{$("loginBtn").disabled=false;}
+});
 
 onAuthStateChanged(auth,async user=>{
- stopListeners();
-
- if(!user){
-  admin=null;
-  $("adminApp").style.display="none";
-  $("loginScreen").classList.remove("hidden");
-  return;
- }
-
- try{
-  const marker=await read("admins/"+user.uid);
-  if(marker!==true){
-   await signOut(auth);
-   $("loginMessage").textContent="Access denied. Admin permission not found.";
-   return;
+  if(!user){
+    adminUser=null;
+    $("app").style.display="none";
+    $("loginScreen").style.display="grid";
+    return;
   }
-  admin=user;
-  showAdmin();
- }catch(e){
-  console.error(e);
-  $("loginMessage").textContent=errorText(e);
- }
+  try{
+    const snap=await get(dbRef("admins/"+user.uid));
+    if(snap.val()!==true){
+      await signOut(auth);
+      $("loginError").textContent="Access denied. This account is not an admin.";
+      return;
+    }
+    adminUser=user;
+    $("loginScreen").style.display="none";
+    $("app").style.display="block";
+    startListeners();
+  }catch(e){
+    $("loginError").textContent=showError(e);
+    await signOut(auth);
+  }
 });
 
-function showAdmin(){
- $("loginScreen").classList.add("hidden");
- $("adminApp").style.display="block";
- $("adminEmailLabel").textContent=admin.email||"Admin";
- $("dashboardAdmin").textContent=admin.email||admin.uid;
- startListeners();
- showPage("dashboard");
-}
+$("logoutBtn").onclick=()=>signOut(auth);
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 
-window.adminLogout=async()=>{
- if(!confirm("Logout from admin panel?"))return;
- try{await signOut(auth)}catch(e){toast(errorText(e))}
-};
-
-/* REALTIME DATABASE LISTENERS */
-function startListeners(){
- listen("users",v=>{users=obj(v);renderUsers();renderDashboard()});
- listen("products",v=>{products=obj(v);renderAdminProducts();renderDashboard();fillCategorySelect()});
- listen("categories",v=>{categories=obj(v);renderCategories();fillCategorySelect()});
- listen("orders",v=>{orders=obj(v);renderOrders();renderDashboard();renderRecent()});
- listen("walletRequests",v=>{walletRequests=obj(v);renderWalletRequests();renderDashboard();renderRecent()});
- listen("wallets",v=>{wallets=obj(v);renderUsers()});
- listen("walletTransactions",v=>{transactions=obj(v);renderTransactions()});
- listen("referralCodes",v=>{referralCodes=obj(v);renderReferrals()});
- listen("referralClaims",v=>{referralClaims=obj(v);renderClaims()});
- listen("settings/home",v=>{homeSettings=obj(v);fillHomeSettings()});
- listen("settings/actionLinks",v=>{actionLinks=obj(v);fillActionSettings()});
- listen("settings/maintenance",v=>{maintenance=obj(v);fillMaintenance()});
- listen("settings/notice",v=>{if(typeof v==="string")$("homeNotice").value=v;else $("homeNotice").value=v?.text||""});
-}
-
-/* NAVIGATION */
 const pageNames={
- dashboard:"Dashboard",
- orders:"Product Orders",
- walletRequests:"Wallet Requests",
- transactions:"Wallet Transactions",
- users:"Manage Users",
- products:"Products Management",
- categories:"Categories",
- referrals:"Referral Codes",
- claims:"Referral Claims",
- homeSettings:"Home Edit",
- paymentSettings:"Payment Settings",
- actionSettings:"Action Links",
- maintenance:"Maintenance"
+ dashboard:"Dashboard",orders:"Product Orders",walletRequests:"Wallet Requests",
+ transactions:"Wallet Transactions",users:"Manage Users",products:"Products",
+ categories:"Categories",referrals:"Referral Codes",claims:"Referral Claims",
+ home:"Home Edit",payments:"Payment Settings",links:"Action Links",
+ maintenance:"Maintenance",notice:"Notice"
 };
-
-window.showPage=name=>{
- activePage=name;
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- $("page-"+name)?.classList.add("active");
- document.querySelectorAll(".nav-btn[data-page]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===name);
- });
- $("pageTitle").textContent=pageNames[name]||"Admin";
- $("sidebar").classList.remove("open");
+window.goPage=id=>{
+  document.querySelectorAll(".content-section").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".nav-btn[data-page]").forEach(x=>x.classList.remove("active"));
+  $("page-"+id)?.classList.add("active");
+  document.querySelector(`.nav-btn[data-page="${id}"]`)?.classList.add("active");
+  $("pageTitle").textContent=pageNames[id]||id;
+  $("sidebar").classList.remove("open");
+  renderAll();
 };
-
 document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
- btn.addEventListener("click",()=>showPage(btn.dataset.page));
+  btn.addEventListener("click",()=>goPage(btn.dataset.page));
 });
 
-window.toggleSidebar=()=> $("sidebar").classList.toggle("open");
-
-window.refreshCurrentPage=()=>{
- renderDashboard();
- renderOrders();
- renderWalletRequests();
- renderTransactions();
- renderUsers();
- renderAdminProducts();
- renderCategories();
- renderReferrals();
- renderClaims();
- toast("Page refreshed");
-};
-
-/* DASHBOARD */
-function countPendingOrders(){
- let n=0;
- for(const [,userOrders] of entries(orders)){
-  for(const [,o] of entries(userOrders)){
-   if(o.paymentMethod!=="wallet"&&o.status==="pending")n++;
-  }
- }
- return n;
+function listen(path,callback){
+  onValue(dbRef(path),snap=>callback(snap.val()||{}),err=>toast(showError(err)));
+}
+function startListeners(){
+  listen("users",v=>{users=v;renderAll();});
+  listen("products",v=>{products=v;renderAll();});
+  listen("categories",v=>{categories=v;renderAll();});
+  listen("orders",v=>{orders=v;renderAll();});
+  listen("walletRequests",v=>{walletRequests=v;renderAll();});
+  listen("walletTransactions",v=>{walletTransactions=v;renderAll();});
+  listen("referralCodes",v=>{referrals=v;renderAll();});
+  listen("referralClaims",v=>{claims=v;renderAll();});
+  loadSettings();
 }
 
-function countPendingWallet(){
- let n=0;
- for(const [,userRequests] of entries(walletRequests)){
-  for(const [,w] of entries(userRequests)){
-   if(w.status==="pending"||w.status==="processing")n++;
-  }
- }
- return n;
-}
-
-function renderDashboard(){
- $("statUsers").textContent=entries(users).length;
- $("statProducts").textContent=entries(products).length;
- $("statOrders").textContent=countPendingOrders();
- $("statWallet").textContent=countPendingWallet();
-}
-
-function renderRecent(){
- const recent=[];
- for(const [uid,list] of entries(orders)){
-  for(const [id,o] of entries(list)){
-   if(o.paymentMethod!=="wallet")recent.push({uid,id,...o});
-  }
- }
- recent.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
- $("recentOrders").innerHTML=recent.length?recent.slice(0,5).map(o=>`
-  <div class="item">
-   <div class="item-title">${safe(o.productName||"Product")}</div>
-   <div class="meta">${money(o.price)} · ${safe(o.status||"pending")}</div>
-  </div>
- `).join(""):'<div class="empty">No orders yet.</div>';
-
- const walletsList=[];
- for(const [uid,list] of entries(walletRequests)){
-  for(const [id,w] of entries(list))walletsList.push({uid,id,...w});
- }
- walletsList.sort((a,b)=>(b.requestedAt||0)-(a.requestedAt||0));
-
- $("recentWallet").innerHTML=walletsList.length?walletsList.slice(0,5).map(w=>`
-  <div class="item">
-   <div class="item-title">${money(w.amount)} · ${safe(w.method)}</div>
-   <div class="meta">${safe(w.trxId)} · ${safe(w.status)}</div>
-  </div>
- `).join(""):'<div class="empty">No wallet requests yet.</div>';
-}
-
-/* PRODUCT ORDERS */
 function allOrders(){
- const result=[];
- for(const [uid,list] of entries(orders)){
-  for(const [id,o] of entries(list)){
-   if(o.paymentMethod!=="wallet")result.push({uid,id,...o});
+  const result=[];
+  for(const [uid,list] of entries(orders)){
+    for(const [id,o] of entries(list)){
+      result.push({uid,id,...o});
+    }
   }
- }
- return result.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  return result.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 }
-
-window.renderOrders=()=>{
- const q=($("orderSearch")?.value||"").toLowerCase();
- const list=allOrders().filter(o=>
-  [o.productName,o.trxId,o.id,o.uid].some(v=>String(v||"").toLowerCase().includes(q))
- );
-
- if(!list.length){
-  $("ordersList").innerHTML='<div class="empty">No matching product orders.</div>';
-  return;
- }
-
- $("ordersList").innerHTML=list.map(o=>`
-  <div class="item">
-   <div class="row">
-    <div class="item-title">${safe(o.productName||"Product Order")}</div>
-    <span class="badge ${safe(o.status||"pending")}">${safe(o.status||"pending")}</span>
-   </div>
-   <div class="meta">
-    User: ${safe(users[o.uid]?.email||o.uid)}<br>
-    Order ID: ${safe(o.id)}<br>
-    Amount: ${money(o.price)}<br>
-    Payment: ${safe(o.paymentMethod||"—")}<br>
-    Transaction ID: ${safe(o.trxId||"—")}<br>
-    Date: ${o.createdAt?new Date(o.createdAt).toLocaleString():"—"}
-   </div>
-   ${o.status==="pending"?`
-    <div class="field">
-     <label>DELIVERY KEY / DOWNLOAD URL</label>
-     <input id="delivery_${safe(o.uid)}_${safe(o.id)}" placeholder="Enter delivery key or URL">
-    </div>
-    <div class="actions">
-     <button class="btn green small" onclick="orderAction('${o.uid}','${o.id}','approved')">Approve</button>
-     <button class="btn red small" onclick="orderAction('${o.uid}','${o.id}','rejected')">Reject</button>
-    </div>
-   `:""}
-   ${o.downloadUrl?`<div class="meta" style="margin-top:8px">Delivery: ${safe(o.downloadUrl)}</div>`:""}
-  </div>
- `).join("");
-};
-
-window.orderAction=async(uid,id,status)=>{
- if(busy)return;
- const path=`orders/${uid}/${id}`;
- try{
-  const order=await read(path);
-  if(!order||order.status!=="pending")return toast("Order is no longer pending");
-
-  let delivery="";
-  if(status==="approved"){
-   const input=$(`delivery_${uid}_${id}`);
-   delivery=input?.value.trim()||"";
-   if(!delivery)return toast("Delivery key or URL required");
-  }
-
-  if(!confirm(status==="approved"?"Approve this order?":"Reject this order?"))return;
-
-  busy=true;
-  const patch={
-   status,
-   processedAt:Date.now(),
-   processedBy:admin.uid
-  };
-  if(status==="approved")patch.downloadUrl=delivery;
-  if(status==="rejected")patch.rejectedAt=Date.now();
-
-  await update(r(path),patch);
-  toast("Order "+status);
- }catch(e){toast(errorText(e))}
- finally{busy=false}
-};
-
-/* WALLET REQUESTS */
 function allWalletRequests(){
- const result=[];
- for(const [uid,list] of entries(walletRequests)){
-  for(const [id,w] of entries(list))result.push({uid,id,...w});
- }
- return result.sort((a,b)=>(b.requestedAt||0)-(a.requestedAt||0));
+  const result=[];
+  for(const [uid,list] of entries(walletRequests)){
+    for(const [id,r] of entries(list)){
+      result.push({uid,id,...r});
+    }
+  }
+  return result.sort((a,b)=>(b.requestedAt||0)-(a.requestedAt||0));
+}
+function allTransactions(){
+  const result=[];
+  for(const [uid,list] of entries(walletTransactions)){
+    for(const [id,t] of entries(list)){
+      result.push({uid,id,...t});
+    }
+  }
+  return result.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 }
 
-window.renderWalletRequests=()=>{
- const q=($("walletSearch")?.value||"").toLowerCase();
- const list=allWalletRequests().filter(w=>
-  [w.trxId,w.method,w.uid,users[w.uid]?.email].some(v=>String(v||"").toLowerCase().includes(q))
- );
-
- if(!list.length){
-  $("walletRequestsList").innerHTML='<div class="empty">No matching wallet requests.</div>';
-  return;
- }
-
- $("walletRequestsList").innerHTML=list.map(w=>`
-  <div class="item">
-   <div class="row">
-    <div class="item-title">${money(w.amount)} Wallet Request</div>
-    <span class="badge ${safe(w.status||"pending")}">${safe(w.status||"pending")}</span>
-   </div>
-   <div class="meta">
-    User: ${safe(users[w.uid]?.email||w.uid)}<br>
-    Method: ${safe(w.method||"—")}<br>
-    Transaction ID: ${safe(w.trxId||"—")}<br>
-    Request ID: ${safe(w.id)}<br>
-    Date: ${w.requestedAt?new Date(w.requestedAt).toLocaleString():"—"}
-   </div>
-   ${w.status==="pending"||w.status==="processing"?`
-    <div class="actions">
-     <button class="btn green small" onclick="walletRequestAction('${w.uid}','${w.id}','approved')">Approve & Credit</button>
-     <button class="btn red small" onclick="walletRequestAction('${w.uid}','${w.id}','rejected')">Reject</button>
-    </div>
-   `:""}
-  </div>
- `).join("");
-};
-
-window.walletRequestAction=async(uid,id,status)=>{
- if(busy)return;
- const requestPath=`walletRequests/${uid}/${id}`;
-
- try{
-  const req=await read(requestPath);
-  if(!req)return toast("Request not found");
-  if(req.status==="approved"||req.status==="rejected")return toast("Already processed");
-  if(!confirm(status==="approved"?"Approve request and credit wallet?":"Reject wallet request?"))return;
-
-  busy=true;
-
-  if(status==="rejected"){
-   await update(r(requestPath),{
-    status:"rejected",
-    rejectedAt:Date.now(),
-    processedBy:admin.uid
-   });
-   toast("Wallet request rejected");
-   return;
+function renderAll(){
+  $("statUsers").textContent=Object.keys(users).length;
+  $("statProducts").textContent=Object.keys(products).length;
+  $("statOrders").textContent=allOrders().filter(o=>o.paymentMethod!=="wallet"&&o.status==="pending").length;
+  $("statWallet").textContent=allWalletRequests().filter(r=>r.status==="pending").length;
+  renderDashboard();
+  renderOrders();
+  renderWalletRequests();
+  renderTransactions();
+  renderUsers();
+  renderProducts();
+  renderCategories();
+  renderReferrals();
+  renderClaims();
+}
+function renderDashboard(){
+  const recent=allOrders().slice(0,8);
+  $("recentOrders").innerHTML=ordersHTML(recent,false);
+  const wr=allWalletRequests().slice(0,5);
+  $("recentWallet").innerHTML=walletHTML(wr,false);
+}
+function ordersHTML(list,full=true){
+  if(!list.length)return `<div class="empty">No orders found</div>`;
+  return `<table><thead><tr>
+    <th>Product</th><th>User</th><th>Amount</th><th>Payment</th><th>Status</th>
+    ${full?"<th>Created</th><th>Action</th>":""}
+  </tr></thead><tbody>${list.map(o=>{
+    const wallet=o.paymentMethod==="wallet";
+    const delivered=!!o.downloadUrl&&(o.status==="approved"||o.status==="delivered");
+    const payment=wallet?"Wallet Balance":safe(o.paymentMethod||"Instant");
+    return `<tr>
+      <td><b>${safe(o.productName||"Product")}</b><br><small>${safe(o.id)}</small></td>
+      <td>${safe(users[o.uid]?.name||users[o.uid]?.email||o.uid)}</td>
+      <td>${money(o.price)}</td>
+      <td>${payment}<br>${wallet?'<span class="badge green">PAID</span>':`<small>TRX: ${safe(o.trxId||"—")}</small>`}</td>
+      <td>${statusBadge(delivered?"delivered":o.status||"pending")}<br>${wallet?'<small>Wallet payment</small>':""}</td>
+      ${full?`<td>${stamp(o.createdAt)}</td><td>${orderActions(o)}</td>`:""}
+    </tr>`;
+  }).join("")}</tbody></table>`;
+}
+function orderActions(o){
+  const wallet=o.paymentMethod==="wallet";
+  const delivered=!!o.downloadUrl&&(o.status==="approved"||o.status==="delivered");
+  if(delivered)return `<a href="${safe(o.downloadUrl)}" target="_blank" rel="noopener" class="badge green">Delivered / View Key</a>`;
+  if(wallet){
+    if(o.paymentStatus!=="paid")return `<span class="badge red">Payment not marked paid</span>`;
+    return `<div style="min-width:190px">
+      <input id="delivery-${safe(o.id)}" placeholder="Delivery key / URL">
+      <button class="success" onclick="deliverWalletOrder('${safe(o.uid)}','${safe(o.id)}')">Deliver</button>
+    </div>`;
   }
-
-  // Claim the request first, so repeated clicks cannot credit twice.
-  const claim=await runTransaction(r(requestPath),current=>{
-   if(!current||current.status!=="pending")return;
-   return {...current,status:"processing",processingBy:admin.uid,processingAt:Date.now()};
-  });
-
-  if(!claim.committed){
-   toast("Request already being processed");
-   return;
+  if(o.status==="pending"){
+    return `<div style="min-width:190px">
+      <input id="delivery-${safe(o.id)}" placeholder="Delivery key / URL">
+      <div class="actions">
+        <button class="success" onclick="approveInstant('${safe(o.uid)}','${safe(o.id)}')">Approve</button>
+        <button class="danger" onclick="rejectInstant('${safe(o.uid)}','${safe(o.id)}')">Reject</button>
+      </div>
+    </div>`;
   }
+  return statusBadge(o.status);
+}
+function renderOrders(){
+  $("ordersTable").innerHTML=ordersHTML(allOrders(),true);
+}
+window.loadOrders=renderOrders;
 
-  const amount=Number(req.amount);
-  if(!Number.isFinite(amount)||amount<=0){
-   await update(r(requestPath),{status:"pending"});
-   return toast("Invalid request amount");
+async function deliverWalletOrder(uid,id){
+  const order=orders[uid]?.[id];
+  const delivery=$("delivery-"+id)?.value.trim();
+  if(!order||order.paymentMethod!=="wallet"||order.paymentStatus!=="paid"){
+    return toast("This is not a paid wallet order.");
   }
+  if(order.downloadUrl)return toast("This order is already delivered.");
+  if(!delivery)return toast("Enter delivery key or URL.");
+  if(!confirm("Deliver this wallet order?"))return;
+  try{
+    await update(dbRef(`orders/${uid}/${id}`),{
+      status:"delivered",downloadUrl:delivery,
+      processedAt:Date.now(),processedBy:adminUser.uid
+    });
+    toast("Wallet order delivered.");
+  }catch(e){toast(showError(e));}
+}
+window.deliverWalletOrder=deliverWalletOrder;
 
-  const walletPath=`wallets/${uid}`;
-  const credit=await runTransaction(r(walletPath),current=>{
-   current=obj(current);
-   current.creditedRequests=obj(current.creditedRequests);
-   if(current.creditedRequests[id])return;
-   const balance=Number(current.balance)||0;
-   current.balance=balance+amount;
-   current.creditedRequests[id]=true;
-   return current;
-  });
+async function approveInstant(uid,id){
+  const order=orders[uid]?.[id];
+  const delivery=$("delivery-"+id)?.value.trim();
+  if(!order||order.paymentMethod==="wallet")return toast("Wallet orders cannot be approved here.");
+  if(order.status!=="pending")return toast("Order is no longer pending.");
+  if(!delivery)return toast("Delivery key / URL is required.");
+  if(!confirm("Approve this instant payment and deliver?"))return;
+  try{
+    await update(dbRef(`orders/${uid}/${id}`),{
+      status:"approved",paymentStatus:"approved",
+      downloadUrl:delivery,processedAt:Date.now(),
+      processedBy:adminUser.uid
+    });
+    toast("Payment approved and delivery saved.");
+  }catch(e){toast(showError(e));}
+}
+window.approveInstant=approveInstant;
 
-  if(!credit.committed){
-   const latest=await read(walletPath);
-   if(!latest?.creditedRequests?.[id]){
-    await update(r(requestPath),{status:"pending"});
-    return toast("Wallet credit failed. Try again.");
-   }
-  }
+async function rejectInstant(uid,id){
+  const order=orders[uid]?.[id];
+  if(!order||order.paymentMethod==="wallet")return toast("Wallet orders cannot be rejected here.");
+  if(order.status!=="pending")return toast("Order is no longer pending.");
+  if(!confirm("Reject this instant payment?"))return;
+  try{
+    await update(dbRef(`orders/${uid}/${id}`),{
+      status:"rejected",paymentStatus:"rejected",
+      rejectedAt:Date.now(),processedBy:adminUser.uid
+    });
+    toast("Instant payment rejected.");
+  }catch(e){toast(showError(e));}
+}
+window.rejectInstant=rejectInstant;
 
-  await set(r(`walletTransactions/${uid}/walletreq_${id}`),{
-   type:"credit",
-   amount,
-   reason:"Wallet request approved",
-   requestId:id,
-   method:req.method||"",
-   trxId:req.trxId||"",
-   createdAt:Date.now(),
-   processedBy:admin.uid
-  });
+function walletHTML(list,full=true){
+  if(!list.length)return `<div class="empty">No wallet requests</div>`;
+  return `<table><thead><tr><th>User</th><th>Amount</th><th>Method</th><th>TRX ID</th><th>Status</th>${full?"<th>Date</th><th>Action</th>":""}</tr></thead><tbody>
+  ${list.map(r=>`<tr>
+    <td>${safe(users[r.uid]?.name||users[r.uid]?.email||r.uid)}</td>
+    <td>${money(r.amount)}</td><td>${safe(r.method||"—")}</td>
+    <td>${safe(r.trxId||"—")}</td><td>${statusBadge(r.status)}</td>
+    ${full?`<td>${stamp(r.requestedAt)}</td><td>${r.status==="pending"?`
+      <div class="actions">
+      <button class="success" onclick="walletRequestAction('${safe(r.uid)}','${safe(r.id)}','approved')">Approve</button>
+      <button class="danger" onclick="walletRequestAction('${safe(r.uid)}','${safe(r.id)}','rejected')">Reject</button>
+      </div>`:statusBadge(r.status)}</td>`:""}
+  </tr>`).join("")}</tbody></table>`;
+}
+function renderWalletRequests(){$("walletRequestsTable").innerHTML=walletHTML(allWalletRequests());}
+window.loadWalletRequests=renderWalletRequests;
 
-  await update(r(requestPath),{
-   status:"approved",
-   approvedAt:Date.now(),
-   processedBy:admin.uid
-  });
+async function walletRequestAction(uid,id,status){
+  const request=walletRequests[uid]?.[id];
+  if(!request||request.status!=="pending")return toast("Request already processed.");
+  if(!["approved","rejected"].includes(status))return;
+  if(!confirm(status==="approved"?"Approve and credit this wallet request?":"Reject this wallet request?"))return;
+  try{
+    if(status==="approved"){
+      const walletRef=dbRef(`wallets/${uid}`);
+      const result=await runTransaction(walletRef,current=>{
+        current=current||{balance:0};
+        current.creditedRequests=current.creditedRequests||{};
+        if(current.creditedRequests[id])return current;
+        current.balance=(Number(current.balance)||0)+(Number(request.amount)||0);
+        current.creditedRequests[id]=true;
+        return current;
+      });
+      if(!result.committed)throw new Error("Wallet credit transaction failed.");
+      const txRef=push(dbRef(`walletTransactions/${uid}`));
+      await set(txRef,{
+        type:"credit",amount:Number(request.amount)||0,
+        reason:"Wallet request approved",requestId:id,
+        createdAt:Date.now(),adminId:adminUser.uid
+      });
+    }
+    await update(dbRef(`walletRequests/${uid}/${id}`),{
+      status,processedAt:Date.now(),processedBy:adminUser.uid
+    });
+    toast(status==="approved"?"Wallet credited successfully.":"Request rejected.");
+  }catch(e){toast(showError(e));}
+}
+window.walletRequestAction=walletRequestAction;
 
-  toast("Wallet approved and credited");
- }catch(e){
-  console.error(e);
-  toast(errorText(e));
- }finally{
-  busy=false;
- }
-};
+function renderTransactions(){
+  const list=allTransactions().slice(0,200);
+  $("transactionsTable").innerHTML=!list.length?'<div class="empty">No transactions</div>':
+  `<table><thead><tr><th>User</th><th>Type</th><th>Amount</th><th>Reason</th><th>Date</th></tr></thead><tbody>
+  ${list.map(t=>`<tr><td>${safe(users[t.uid]?.email||t.uid)}</td><td>${safe(t.type||"—")}</td>
+  <td>${money(t.amount)}</td><td>${safe(t.reason||"—")}</td><td>${stamp(t.createdAt)}</td></tr>`).join("")}
+  </tbody></table>`;
+}
 
-/* USERS */
-window.renderUsers=()=>{
- const q=($("userSearch")?.value||"").toLowerCase();
- const list=entries(users).filter(([uid,u])=>
-  [uid,u.email,u.displayName].some(v=>String(v||"").toLowerCase().includes(q))
- );
-
- if(!list.length){
-  $("usersList").innerHTML='<div class="empty">No users found.</div>';
-  return;
- }
-
- $("usersList").innerHTML=list.map(([uid,u])=>{
-  const wallet=obj(wallets[uid]);
-  const balance=Number(wallet.balance)||0;
-  return `<div class="item">
-   <div class="item-title">${safe(u.displayName||"User")}</div>
-   <div class="meta">
-    Email: ${safe(u.email||"—")}<br>
-    UID: ${safe(uid)}<br>
-    Wallet Balance: ${money(balance)}
-   </div>
-   <div class="actions">
-    <button class="btn small" onclick="openCredit('${uid}')">+ Add Balance</button>
-   </div>
-  </div>`;
- }).join("");
-};
-
-window.openCredit=uid=>{
- $("creditUid").value=uid;
- $("creditUserInfo").textContent=users[uid]?.email||uid;
- $("creditAmount").value="";
- $("creditReason").value="Admin wallet credit";
- $("creditModal").classList.add("show");
+function renderUsers(){
+  if(!$("usersTable"))return;
+  const q=($("userSearch")?.value||"").toLowerCase();
+  const list=entries(users).filter(([uid,u])=>
+    uid.toLowerCase().includes(q)||
+    String(u.email||"").toLowerCase().includes(q)||
+    String(u.name||"").toLowerCase().includes(q)
+  );
+  $("usersTable").innerHTML=!list.length?'<div class="empty">No users found</div>':
+  `<table><thead><tr><th>User</th><th>UID</th><th>Wallet</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  ${list.map(([uid,u])=>`<tr>
+    <td>${safe(u.name||"User")}<br><small>${safe(u.email||"")}</small></td>
+    <td>${safe(uid)}</td><td>${money(u.walletBalance||0)}</td>
+    <td>${statusBadge(u.status||"active")}</td>
+    <td><button class="secondary" onclick="copyText('${safe(uid)}')">Copy UID</button></td>
+  </tr>`).join("")}</tbody></table>`;
+}
+window.copyText=async text=>{
+  try{await navigator.clipboard.writeText(text);toast("Copied.");}
+  catch(e){toast("Copy unavailable on this browser.");}
 };
 
 window.creditWallet=async()=>{
- const uid=$("creditUid").value;
- const amount=Number($("creditAmount").value);
- const reason=$("creditReason").value.trim()||"Admin wallet credit";
-
- if(!uid||!Number.isFinite(amount)||amount<=0)return toast("Enter a valid amount");
- if(busy)return;
-
- try{
-  if(!confirm("Add "+money(amount)+" to this user's wallet?"))return;
-  busy=true;
-
-  const result=await runTransaction(r("wallets/"+uid),current=>{
-   current=obj(current);
-   current.balance=(Number(current.balance)||0)+amount;
-   current.creditedRequests=obj(current.creditedRequests);
-   return current;
-  });
-
-  if(!result.committed)throw new Error("Wallet update failed");
-
-  const tx=push(r("walletTransactions/"+uid));
-  await set(tx,{
-   type:"credit",
-   amount,
-   reason,
-   createdAt:Date.now(),
-   processedBy:admin.uid
-  });
-
-  closeModal("creditModal");
-  toast("Wallet credited successfully");
- }catch(e){toast(errorText(e))}
- finally{busy=false}
+  const uid=$("creditUid").value.trim();
+  const amount=Number($("creditAmount").value);
+  const reason=$("creditReason").value.trim()||"Admin manual credit";
+  if(!uid||!Number.isFinite(amount)||amount<=0)return toast("Enter a valid UID and amount.");
+  if(!confirm(`Add ${money(amount)} to this wallet?`))return;
+  try{
+    const result=await runTransaction(dbRef(`wallets/${uid}`),current=>{
+      current=current||{balance:0};
+      current.balance=(Number(current.balance)||0)+amount;
+      return current;
+    });
+    if(!result.committed)throw new Error("Wallet update failed.");
+    const tx=push(dbRef(`walletTransactions/${uid}`));
+    await set(tx,{type:"credit",amount,reason,createdAt:Date.now(),adminId:adminUser.uid});
+    $("creditUid").value="";$("creditAmount").value="";$("creditReason").value="";
+    toast("Wallet credited.");
+  }catch(e){toast(showError(e));}
 };
 
-/* TRANSACTIONS */
-function allTransactions(){
- const list=[];
- for(const [uid,items] of entries(transactions)){
-  for(const [id,t] of entries(items))list.push({uid,id,...t});
- }
- return list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+function renderProducts(){
+  const list=entries(products);
+  $("productsTable").innerHTML=!list.length?'<div class="empty">No products</div>':
+  `<table><thead><tr><th>Product</th><th>Price</th><th>Category</th><th>Action</th></tr></thead><tbody>
+  ${list.map(([id,p])=>`<tr>
+  <td>${safe(p.name)}<br><small>${safe(id)}</small></td>
+  <td>${money(p.price)}</td><td>${safe(p.category||"—")}</td>
+  <td><div class="actions"><button class="secondary" onclick="editProduct('${safe(id)}')">Edit</button><button class="danger" onclick="deleteProduct('${safe(id)}')">Delete</button></div></td>
+  </tr>`).join("")}</tbody></table>`;
+  $("productCategory").innerHTML='<option value="">Select category</option>'+
+    entries(categories).map(([id,c])=>`<option value="${safe(c.name||c)}">${safe(c.name||c)}</option>`).join("");
 }
-
-window.renderTransactions=()=>{
- const q=($("transactionSearch")?.value||"").toLowerCase();
- const list=allTransactions().filter(t=>
-  [t.uid,t.reason,t.type,t.id,t.trxId].some(v=>String(v||"").toLowerCase().includes(q))
- );
-
- if(!list.length){
-  $("transactionsList").innerHTML='<div class="empty">No transactions found.</div>';
-  return;
- }
-
- $("transactionsList").innerHTML=list.map(t=>`
-  <div class="item">
-   <div class="item-title">${safe(t.reason||"Wallet Transaction")}</div>
-   <div class="meta">
-    User: ${safe(users[t.uid]?.email||t.uid)}<br>
-    Type: ${safe(t.type||"—")}<br>
-    Amount: ${money(t.amount)}<br>
-    Transaction: ${safe(t.trxId||"—")}<br>
-    Date: ${t.createdAt?new Date(t.createdAt).toLocaleString():"—"}
-   </div>
-  </div>
- `).join("");
-};
-
-/* PRODUCTS */
-window.renderAdminProducts=()=>{
- const q=($("productSearch")?.value||"").toLowerCase();
- const list=entries(products).filter(([id,p])=>
-  [id,p.name,p.category].some(v=>String(v||"").toLowerCase().includes(q))
- );
-
- if(!list.length){
-  $("adminProductsList").innerHTML='<div class="empty">No products found.</div>';
-  return;
- }
-
- $("adminProductsList").innerHTML=list.map(([id,p])=>`
-  <div class="item">
-   <div class="row">
-    <div class="row" style="justify-content:flex-start">
-     ${p.imageUrl?`<img class="product-image" src="${safe(p.imageUrl)}" alt="">`:""}
-     <div>
-      <div class="item-title">${safe(p.name||"Product")}</div>
-      <div class="meta">${safe(p.category||"General")} · ${money(p.price)}</div>
-     </div>
-    </div>
-    <span class="badge ${p.active===false?"inactive":"active"}">${p.active===false?"Inactive":"Active"}</span>
-   </div>
-   <div class="actions">
-    <button class="btn small" onclick="editProduct('${id}')">Edit</button>
-    <button class="btn red small" onclick="deleteProduct('${id}')">Delete</button>
-   </div>
-  </div>
- `).join("");
-};
-
-window.openProductEditor=()=>{
- $("productModalTitle").textContent="Add Product";
- $("editProductId").value="";
- ["productName","productPrice","productDescription","productImage","productDownload","productVideo","productExpiry","productMaintenanceMessage"].forEach(id=>$(id).value="");
- $("productActive").value="true";
- $("productMaintenance").value="false";
- fillCategorySelect();
- $("productModal").classList.add("show");
-};
-
-window.editProduct=id=>{
- const p=products[id];
- if(!p)return;
- $("productModalTitle").textContent="Edit Product";
- $("editProductId").value=id;
- $("productName").value=p.name||"";
- $("productPrice").value=p.price??"";
- $("productDescription").value=p.description||"";
- $("productImage").value=p.imageUrl||"";
- $("productDownload").value=p.downloadUrl||"";
- $("productVideo").value=p.setupVideoUrl||"";
- $("productActive").value=String(p.active!==false);
- $("productMaintenance").value=String(p.maintenance===true);
- $("productMaintenanceMessage").value=p.maintenanceMessage||"";
- $("productExpiry").value=p.expiry?new Date(p.expiry).toISOString().slice(0,16):"";
- fillCategorySelect(p.category||"");
- $("productModal").classList.add("show");
-};
-
-function fillCategorySelect(selected=""){
- const select=$("productCategory");
- if(!select)return;
- const list=entries(categories);
- select.innerHTML='<option value="">Select category</option>'+list.map(([id,c])=>{
-  const name=typeof c==="string"?c:(c.name||id);
-  return `<option value="${safe(name)}">${safe(name)}</option>`;
- }).join("");
- if(selected)select.value=selected;
-}
-
 window.saveProduct=async()=>{
- const id=$("editProductId").value;
- const name=$("productName").value.trim();
- const category=$("productCategory").value;
- const price=Number($("productPrice").value);
-
- if(!name)return toast("Product name required");
- if(!Number.isFinite(price)||price<0)return toast("Enter a valid price");
-
- const expiryValue=$("productExpiry").value;
- const data={
-  name,
-  category:category||"General",
-  price,
-  description:$("productDescription").value.trim(),
-  imageUrl:$("productImage").value.trim(),
-  downloadUrl:$("productDownload").value.trim(),
-  setupVideoUrl:$("productVideo").value.trim(),
-  active:$("productActive").value==="true",
-  maintenance:$("productMaintenance").value==="true",
-  maintenanceMessage:$("productMaintenanceMessage").value.trim(),
-  expiry:expiryValue?new Date(expiryValue).getTime():null,
-  updatedAt:Date.now()
- };
-
- try{
-  if(id){
-   await update(r("products/"+id),data);
-  }else{
-   data.createdAt=Date.now();
-   await set(push(r("products")),data);
-  }
-  closeModal("productModal");
-  toast("Product saved successfully");
- }catch(e){toast(errorText(e))}
+  const id=$("productId").value||null;
+  const name=$("productName").value.trim();
+  const price=Number($("productPrice").value);
+  if(!name||!Number.isFinite(price)||price<0)return toast("Enter product name and valid price.");
+  const data={
+    name,price,category:$("productCategory").value,
+    image:$("productImage").value.trim(),
+    description:$("productDescription").value.trim(),
+    deliveryUrl:$("productDelivery").value.trim(),
+    updatedAt:Date.now()
+  };
+  try{
+    const target=id?dbRef("products/"+id):push(dbRef("products"));
+    if(!id)data.createdAt=Date.now();
+    await set(target,data);
+    resetProductForm();toast("Product saved.");
+  }catch(e){toast(showError(e));}
 };
-
+window.editProduct=id=>{
+  const p=products[id];if(!p)return;
+  $("productId").value=id;$("productName").value=p.name||"";
+  $("productPrice").value=p.price??"";
+  $("productCategory").value=p.category||"";
+  $("productImage").value=p.image||p.imageUrl||"";
+  $("productDescription").value=p.description||"";
+  $("productDelivery").value=p.deliveryUrl||"";
+  $("productFormTitle").textContent="Edit Product";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+window.resetProductForm=()=>{
+  ["productId","productName","productPrice","productCategory","productImage","productDescription","productDelivery"].forEach(id=>$(id).value="");
+  $("productFormTitle").textContent="Add New Product";
+};
 window.deleteProduct=async id=>{
- if(!confirm("Delete this product permanently?"))return;
- try{
-  await remove(r("products/"+id));
-  toast("Product deleted");
- }catch(e){toast(errorText(e))}
-};
-
-/* CATEGORIES */
-window.addCategory=async()=>{
- const name=$("newCategoryName").value.trim();
- if(!name)return toast("Category name required");
-
- const exists=entries(categories).some(([,c])=>
-  String(typeof c==="string"?c:c.name||"").toLowerCase()===name.toLowerCase()
- );
- if(exists)return toast("Category already exists");
-
- try{
-  await set(push(r("categories")),{name,createdAt:Date.now()});
-  $("newCategoryName").value="";
-  toast("Category added");
- }catch(e){toast(errorText(e))}
+  if(!confirm("Delete this product?"))return;
+  try{await remove(dbRef("products/"+id));toast("Product deleted.");}
+  catch(e){toast(showError(e));}
 };
 
 function renderCategories(){
- const list=entries(categories);
- $("categoriesList").innerHTML=list.length?list.map(([id,c])=>{
-  const name=typeof c==="string"?c:(c.name||id);
-  return `<div class="item">
-   <div class="row">
-    <div class="item-title">${safe(name)}</div>
-    <button class="btn red small" onclick="deleteCategory('${id}')">Delete</button>
-   </div>
-  </div>`;
- }).join(""):'<div class="empty">No categories created.</div>';
+  $("categoriesTable").innerHTML=!Object.keys(categories).length?'<div class="empty">No categories</div>':
+  `<table><thead><tr><th>Category</th><th>Action</th></tr></thead><tbody>
+  ${entries(categories).map(([id,c])=>`<tr><td>${safe(c.name||c)}</td>
+  <td><button class="danger" onclick="deleteCategory('${safe(id)}')">Delete</button></td></tr>`).join("")}
+  </tbody></table>`;
 }
-
-window.deleteCategory=async id=>{
- if(!confirm("Delete this category? Existing products will not be deleted."))return;
- try{
-  await remove(r("categories/"+id));
-  toast("Category deleted");
- }catch(e){toast(errorText(e))}
+window.saveCategory=async()=>{
+  const name=$("categoryName").value.trim();
+  if(!name)return toast("Enter category name.");
+  try{await set(push(dbRef("categories")),{name,createdAt:Date.now()});$("categoryName").value="";toast("Category added.");}
+  catch(e){toast(showError(e));}
 };
-
-/* REFERRAL CODES */
-window.createReferral=async()=>{
- const code=$("refCode").value.trim().toUpperCase();
- const reward=Number($("refReward").value);
- const maxUses=Number($("refMaxUses").value);
-
- if(!/^[A-Z0-9_-]{3,32}$/.test(code))return toast("Enter a valid referral code");
- if(!Number.isFinite(reward)||reward<0)return toast("Enter valid reward amount");
- if(!Number.isInteger(maxUses)||maxUses<1)return toast("Enter valid maximum uses");
-
- try{
-  const existing=await read("referralCodes/"+code);
-  if(existing)return toast("Referral code already exists");
-
-  await set(r("referralCodes/"+code),{
-   code,
-   rewardAmount:reward,
-   maxUses,
-   usedCount:0,
-   active:true,
-   createdAt:Date.now()
-  });
-
-  $("refCode").value="";
-  $("refReward").value="";
-  $("refMaxUses").value="";
-  toast("Referral code created");
- }catch(e){toast(errorText(e))}
+window.deleteCategory=async id=>{
+  if(!confirm("Delete category?"))return;
+  try{await remove(dbRef("categories/"+id));toast("Category deleted.");}
+  catch(e){toast(showError(e));}
 };
 
 function renderReferrals(){
- const list=entries(referralCodes);
- $("referralsList").innerHTML=list.length?list.map(([code,c])=>`
-  <div class="item">
-   <div class="row">
-    <div class="item-title">${safe(code)}</div>
-    <span class="badge ${c.active===false?"inactive":"active"}">${c.active===false?"Inactive":"Active"}</span>
-   </div>
-   <div class="meta">
-    Reward: ${money(c.rewardAmount??c.reward)}<br>
-    Used: ${Number(c.usedCount)||0} / ${Number(c.maxUses)||0}
-   </div>
-   <div class="actions">
-    <button class="btn secondary small" onclick="toggleReferral('${code}')">${c.active===false?"Activate":"Deactivate"}</button>
-    <button class="btn red small" onclick="deleteReferral('${code}')">Delete</button>
-   </div>
-  </div>
- `).join(""):'<div class="empty">No referral codes.</div>';
+  $("referralsTable").innerHTML=!Object.keys(referrals).length?'<div class="empty">No referral codes</div>':
+  `<table><thead><tr><th>Code</th><th>Reward</th><th>Claims</th><th>Limit</th><th>Action</th></tr></thead><tbody>
+  ${entries(referrals).map(([code,r])=>`<tr><td>${safe(code)}</td><td>${money(r.reward)}</td>
+  <td>${Number(r.claims)||0}</td><td>${r.limit??"—"}</td>
+  <td><button class="danger" onclick="deleteReferral('${safe(code)}')">Delete</button></td></tr>`).join("")}
+  </tbody></table>`;
 }
-
-window.toggleReferral=async code=>{
- try{
-  const c=referralCodes[code];
-  await update(r("referralCodes/"+code),{active:c.active===false});
-  toast("Referral status updated");
- }catch(e){toast(errorText(e))}
+window.saveReferral=async()=>{
+  const code=$("refCode").value.trim().toUpperCase();
+  const reward=Number($("refReward").value);
+  const limit=Number($("refLimit").value);
+  if(!code||!Number.isFinite(reward)||reward<0||!Number.isFinite(limit)||limit<1)return toast("Enter valid referral details.");
+  try{
+    if(referrals[code])return toast("This code already exists.");
+    await set(dbRef("referralCodes/"+code),{reward,limit,claims:0,active:true,createdAt:Date.now()});
+    $("refCode").value="";$("refReward").value="";$("refLimit").value="";
+    toast("Referral code created.");
+  }catch(e){toast(showError(e));}
 };
-
 window.deleteReferral=async code=>{
- if(!confirm("Delete referral code "+code+"?"))return;
- try{
-  await remove(r("referralCodes/"+code));
-  toast("Referral code deleted");
- }catch(e){toast(errorText(e))}
+  if(!confirm("Delete referral code?"))return;
+  try{await remove(dbRef("referralCodes/"+code));toast("Code deleted.");}
+  catch(e){toast(showError(e));}
 };
-
-/* REFERRAL CLAIMS */
-function allClaims(){
- const list=[];
- for(const [uid,items] of entries(referralClaims)){
-  for(const [id,c] of entries(items))list.push({uid,id,...c});
- }
- return list.sort((a,b)=>(b.submittedAt||0)-(a.submittedAt||0));
-}
 
 function renderClaims(){
- const list=allClaims();
- $("claimsList").innerHTML=list.length?list.map(c=>`
-  <div class="item">
-   <div class="item-title">${safe(c.code||"Referral Claim")}</div>
-   <div class="meta">
-    User: ${safe(c.email||users[c.uid]?.email||c.uid)}<br>
-    UID: ${safe(c.uid)}<br>
-    Claim ID: ${safe(c.id)}<br>
-    Date: ${c.submittedAt?new Date(c.submittedAt).toLocaleString():"—"}
-   </div>
-   <span class="badge ${safe(c.status||"pending")}">${safe(c.status||"pending")}</span>
-   ${c.status==="pending"?`
-    <div class="actions">
-     <button class="btn green small" onclick="claimAction('${c.uid}','${c.id}','approved')">Approve Claim</button>
-     <button class="btn red small" onclick="claimAction('${c.uid}','${c.id}','rejected')">Reject</button>
-    </div>
-   `:""}
-  </div>
- `).join(""):'<div class="empty">No referral claims.</div>';
+  const list=[];
+  for(const [uid,items] of entries(claims))
+    for(const [id,c] of entries(items))list.push({uid,id,...c});
+  list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  $("claimsTable").innerHTML=!list.length?'<div class="empty">No claims</div>':
+  `<table><thead><tr><th>User</th><th>Code</th><th>Reward</th><th>Date</th><th>Status</th></tr></thead><tbody>
+  ${list.map(c=>`<tr><td>${safe(users[c.uid]?.email||c.uid)}</td><td>${safe(c.code||"")}</td>
+  <td>${money(c.reward)}</td><td>${stamp(c.createdAt)}</td><td>${statusBadge(c.status||"claimed")}</td></tr>`).join("")}
+  </tbody></table>`;
 }
 
-window.claimAction=async(uid,id,status)=>{
- if(!confirm("Set referral claim to "+status+"?"))return;
- try{
-  await update(r(`referralClaims/${uid}/${id}`),{
-   status,
-   processedAt:Date.now(),
-   processedBy:admin.uid
-  });
-  toast("Claim "+status);
- }catch(e){toast(errorText(e))}
-};
+async function loadSettings(){
+  try{
+    const [home,payments,links,maintenance,notice]=await Promise.all([
+      get(dbRef("settings/home")),get(dbRef("settings/payment")),
+      get(dbRef("settings/actionLinks")),get(dbRef("settings/maintenance")),
+      get(dbRef("settings/notice"))
+    ]);
+    const h=home.val()||{};
+    $("homeTitle").value=h.title||"";
+    $("homeSubtitle").value=h.subtitle||"";
+    $("homeButton").value=h.buttonText||"";
+    $("homeButtonLink").value=h.buttonLink||"";
+    $("homeImage").value=h.image||"";
 
-/* HOME SETTINGS */
-function fillHomeSettings(){
- $("homeTitle").value=homeSettings.title||"";
- $("homeSubtitle").value=homeSettings.subtitle||"";
- $("homeBanner").value=homeSettings.bannerImage||"";
+    const p=payments.val()||{};
+    $("bkashNumber").value=p.bkashNumber||"";
+    $("nagadNumber").value=p.nagadNumber||"";
+    $("paymentInstructions").value=p.instructions||"";
+
+    const l=links.val()||{};
+    $("linkWhatsapp").value=l.whatsapp||"";
+    $("linkTelegram").value=l.telegram||"";
+    $("linkFacebook").value=l.facebook||"";
+    $("linkSupport").value=l.support||"";
+
+    const m=maintenance.val()||{};
+    $("maintenanceEnabled").value=String(!!m.enabled);
+    $("maintenanceMessage").value=m.message||"";
+
+    const n=notice.val()||{};
+    $("noticeText").value=n.text||"";
+    $("noticeEnabled").value=String(n.enabled!==false);
+  }catch(e){toast(showError(e));}
 }
-
-window.saveHomeSettings=async()=>{
- try{
-  await set(r("settings/home"),{
-   title:$("homeTitle").value.trim(),
-   subtitle:$("homeSubtitle").value.trim(),
-   bannerImage:$("homeBanner").value.trim(),
-   updatedAt:Date.now()
-  });
-  await set(r("settings/notice"),$("homeNotice").value.trim());
-  toast("Home settings saved");
- }catch(e){toast(errorText(e))}
+window.saveHome=async()=>{
+  try{
+    await pathValue("settings/home",{
+      title:$("homeTitle").value.trim(),
+      subtitle:$("homeSubtitle").value.trim(),
+      buttonText:$("homeButton").value.trim(),
+      buttonLink:$("homeButtonLink").value.trim(),
+      image:$("homeImage").value.trim(),
+      updatedAt:Date.now()
+    });
+    toast("Home settings saved.");
+  }catch(e){toast(showError(e));}
 };
-
-/* PAYMENT SETTINGS */
-function fillActionSettings(){
- $("setBkash").value=actionLinks.bkashNumber||"";
- $("setNagad").value=actionLinks.nagadNumber||"";
- $("setPaymentInstructions").value=actionLinks.paymentInstructions||"";
-
- $("linkGiveawayChannel").value=actionLinks.giveawayChannel||"";
- $("linkGiveawayAccount").value=actionLinks.giveawayAccount||"";
- $("linkTiktok").value=actionLinks.tiktokUrl||"";
- $("linkYoutube").value=actionLinks.youtubeUrl||"";
- $("linkUpdates").value=actionLinks.updatesTelegram||"";
- $("linkReferral").value=actionLinks.freeReferralUrl||"";
-}
-
-window.savePaymentSettings=async()=>{
- try{
-  await update(r("settings/actionLinks"),{
-   bkashNumber:$("setBkash").value.trim(),
-   nagadNumber:$("setNagad").value.trim(),
-   paymentInstructions:$("setPaymentInstructions").value.trim(),
-   updatedAt:Date.now()
-  });
-  toast("Payment settings saved");
- }catch(e){toast(errorText(e))}
+window.savePayments=async()=>{
+  try{
+    await pathValue("settings/payment",{
+      bkashNumber:$("bkashNumber").value.trim(),
+      nagadNumber:$("nagadNumber").value.trim(),
+      instructions:$("paymentInstructions").value.trim(),
+      updatedAt:Date.now()
+    });
+    toast("Payment settings saved.");
+  }catch(e){toast(showError(e));}
 };
-
-window.saveActionLinks=async()=>{
- try{
-  await update(r("settings/actionLinks"),{
-   giveawayChannel:$("linkGiveawayChannel").value.trim(),
-   giveawayAccount:$("linkGiveawayAccount").value.trim(),
-   tiktokUrl:$("linkTiktok").value.trim(),
-   youtubeUrl:$("linkYoutube").value.trim(),
-   updatesTelegram:$("linkUpdates").value.trim(),
-   freeReferralUrl:$("linkReferral").value.trim(),
-   updatedAt:Date.now()
-  });
-  toast("Action links saved");
- }catch(e){toast(errorText(e))}
+window.saveLinks=async()=>{
+  try{
+    await pathValue("settings/actionLinks",{
+      whatsapp:$("linkWhatsapp").value.trim(),
+      telegram:$("linkTelegram").value.trim(),
+      facebook:$("linkFacebook").value.trim(),
+      support:$("linkSupport").value.trim(),
+      updatedAt:Date.now()
+    });
+    toast("Action links saved.");
+  }catch(e){toast(showError(e));}
 };
-
-/* MAINTENANCE */
-function fillMaintenance(){
- $("maintenanceEnabled").value=String(maintenance.enabled===true);
- $("maintenanceMessage").value=maintenance.message||"";
-}
-
 window.saveMaintenance=async()=>{
- try{
-  await set(r("settings/maintenance"),{
-   enabled:$("maintenanceEnabled").value==="true",
-   message:$("maintenanceMessage").value.trim(),
-   updatedAt:Date.now()
-  });
-  toast("Maintenance settings saved");
- }catch(e){toast(errorText(e))}
+  try{
+    await pathValue("settings/maintenance",{
+      enabled:$("maintenanceEnabled").value==="true",
+      message:$("maintenanceMessage").value.trim(),
+      updatedAt:Date.now()
+    });
+    toast("Maintenance settings saved.");
+  }catch(e){toast(showError(e));}
+};
+window.saveNotice=async()=>{
+  try{
+    await pathValue("settings/notice",{
+      text:$("noticeText").value.trim(),
+      enabled:$("noticeEnabled").value==="true",
+      updatedAt:Date.now()
+    });
+    toast("Notice saved.");
+  }catch(e){toast(showError(e));}
 };
 
-/* MODAL */
-window.closeModal=id=>$(id).classList.remove("show");
-
+window.renderAll=renderAll;
 </script>
 </body>
 </html>
